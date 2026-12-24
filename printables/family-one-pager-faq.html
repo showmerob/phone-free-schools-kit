@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family One-Pager FAQ &amp; Emergency Sheet | Phone-Free Schools Implementation Kit</title>
+  <style>
+    :root { --accent: #1E293B; --stripe: #2E6F5E; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.28;
+      color: #1E293B;
+      background: #E8E2D8;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(30, 41, 59, 0.16); border-radius: 6px; }
+    }
+    @media screen and (max-width: 860px) {
+      body { padding: 10px 8px; }
+      .page { width: 100%; min-width: 0; min-height: 0; padding: 12px 10px; }
+      .page .card-header, .page .card-footer { flex-direction: column; align-items: flex-start; }
+      .page .tagline-box { width: 100%; }
+      .page .grid-2, .page .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .page .step-flow { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      .page .table-scroll { overflow-x: auto; }
+      .page .table-scroll table.mini { min-width: 520px; }
+      .page { overflow-wrap: anywhere; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      .skip-link { display: none !important; }
+    }
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 12px;
+      z-index: 100;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9pt;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid #B8432E; outline-offset: 2px; border-radius: 3px; }
+    main#main-content:focus { outline: none; }
+    .card-header {
+      background: var(--accent, #1E293B);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FAF8F5;
+      color: var(--accent, #1E293B);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 15.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8pt; color: #FFFFFF; margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.55in;
+      flex-shrink: 0;
+      font-size: 8.2pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #B8432E); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #D6CFC4;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E293B));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--sand { background: #FAF8F5; border-color: #D6CFC4; --panel-accent: #1E293B; }
+    .panel--sage { background: #EFF7F4; border-color: #B8D9CE; --panel-accent: #2E6F5E; }
+    .panel--terracotta { background: #FDF3F0; border-color: #ECC1B7; --panel-accent: #B8432E; }
+    .panel-head {
+      font-size: 8.7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E293B));
+      margin-bottom: 4.5px;
+    }
+    .panel--sage .panel-head { color: #235649; }
+    .panel--terracotta .panel-head { color: #963422; }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.4pt; }
+    p.body-sm { font-size: 8.4pt; margin-bottom: 4px; }
+    p.body-sm:last-child { margin-bottom: 0; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+    table.mini th, table.mini td { border: 1px solid #D6CFC4; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F3EFE9; font-weight: 700; color: #1E293B; }
+    .lvl-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.6pt; }
+    .lvl-1 { background: #EFF7F4; color: #235649; border: 1px solid #2E6F5E; }
+    .lvl-2 { background: #F1F4F8; color: #1E293B; border: 1px solid #334155; }
+    .lvl-3 { background: #FDF3F0; color: #963422; border: 1px solid #B8432E; }
+    .lvl-4 { background: #B8432E; color: #FFFFFF; }
+    .step-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .step-box { background: #FAF8F5; border: 1.2px solid #D6CFC4; border-top: 3px solid #2E6F5E; border-radius: 6px; padding: 5.5px 6px; font-size: 7.8pt; }
+    .step-num { display: inline-block; background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 7.2pt; padding: 1px 5px; border-radius: 999px; margin-bottom: 3px; }
+    .step-title { font-weight: 800; color: #1E293B; margin-bottom: 2px; font-size: 8pt; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #D6CFC4;
+      background: #FAF8F5;
+      font-size: 8.2pt;
+      line-height: 1.35;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #D6CFC4;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.4pt;
+      color: #4B5563;
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Refrigerator-Ready Family Quick Guide</span>
+        <h1>Phone-Free Schools: Family FAQ &amp; Emergency Guide</h1>
+        <div class="meta">[District name] / [School name] | Effective: [Effective date] | Policy Hours: [Arrival bell to dismissal bell]</div>
+      </div>
+      <div class="tagline-box"><strong>Our Shared Goal:</strong> Give every student calm, focused classrooms, healthier social connection at lunch, and fast, reliable family communication.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="strip" style="background:#EFF7F4; border-color:#B8D9CE;">
+        <strong>Keep These Contacts Handy (Post on Your Refrigerator):</strong><br>
+        School Main Office (Daytime Messages): <strong>[Main office phone]</strong> | Health / 504 / IEP Contact: <strong>[Health / 504 / IEP contact]</strong><br>
+        Official Emergency Alert System: <strong>[Emergency notification system]</strong> | Update Your Contacts At: <strong>[Family portal / SIS URL]</strong>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--sand">
+          <h2 class="panel-head">1. How do I reach my child during the day?</h2>
+          <p class="body-sm">We know plans change. Call the school main office at <strong>[Main office phone]</strong> anytime for pickup changes, appointments, or family messages. Office staff will quickly deliver your message or bring your child to a private office phone to call you back. Students can also ask any teacher for a pass to use the office or nurse phone whenever needed.</p>
+        </section>
+
+        <section class="panel panel--terracotta">
+          <h2 class="panel-head">2. What about school safety and lockdowns?</h2>
+          <p class="body-sm">Wanting fast updates in an emergency is completely natural. <strong>[District name]</strong> sends verified alerts directly via <strong>[Emergency notification system]</strong> (SMS, voice, and email). Safety planners ask students to keep phones quiet during lockdowns so cell towers stay open for responders, quiet rooms stay quiet without ringing or screen light, and school roads stay clear for emergency vehicles.</p>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel panel--sage">
+          <h2 class="panel-head">3. What about medical needs, IEPs &amp; 504 plans?</h2>
+          <p class="body-sm">Your child's health and learning supports come first. Federal disability protections (IDEA, Section 504, and ADA Title II) and district policy protect devices for medical monitoring (diabetes CGMs/insulin pumps with Bluetooth and alerts on, seizure or cardiac monitors, hearing-aid/cochlear-implant controls), IEP assistive technology, or approved translation. Contact <strong>[Health / 504 / IEP contact]</strong> for a private <strong>Authorized Device Pass</strong> (no diagnosis printed; never taken away).</p>
+        </section>
+
+        <section class="panel panel--sand">
+          <h2 class="panel-head">4. What about sports, jobs, clubs &amp; buses?</h2>
+          <p class="body-sm">We know families rely on phones for rides, practices, and jobs. Phone-free rules apply during <strong>[Policy hours]</strong>. Students may turn on and use phones right after dismissal for sports, clubs, work, and pickup plans. On school buses, students follow <strong>[Local bus rule, e.g., silent use with headphones on secondary buses; zero filming or speaker audio]</strong>.</p>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <h2 class="panel-head">5. What about smartwatches &amp; earbuds?</h2>
+          <ul class="list">
+            <li><strong>Phones:</strong> Turned off or silenced and stored in <strong>[Storage method]</strong> during restricted hours.</li>
+            <li><strong>Smartwatches:</strong> <strong>[Stored with phones / OR / Worn strictly as a wristwatch in School Time mode with zero messaging or calling]</strong>.</li>
+            <li><strong>Wireless earbuds &amp; personal tablets:</strong> Stored away during restricted hours unless documented in an IEP, 504 Plan, or IHP. Wired headphones work with school devices when teacher-directed.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-head">6. What if my child's phone is collected?</h2>
+          <ul class="list">
+            <li><strong>1st time:</strong> Quiet, private reminder to turn the phone off and store it (staff never grab phones).</li>
+            <li><strong>2nd time:</strong> Student places phone in a labeled padded sleeve; locked safely in main office until dismissal + 2-minute check-in.</li>
+            <li><strong>3rd time:</strong> Locked in office for parent/guardian or authorized adult pickup (flexible hours for working families).</li>
+            <li><strong>Ongoing support:</strong> Warm family problem-solving conversation (not first-response suspension).</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="panel panel--sage">
+        <h2 class="panel-head">Three Simple Ways Families Can Help Make Launch Smooth</h2>
+        <div class="grid-3">
+          <div style="font-size:8.3pt;"><strong>1. Confirm Alert Contacts:</strong> Log in to <strong>[Family portal / SIS]</strong> today so SMS, voice, and email safety alerts reach you right away.</div>
+          <div style="font-size:8.3pt;"><strong>2. Set Afternoon Plans Early:</strong> Confirm pickup, bus, and practice schedules before school so students feel relaxed without midday texting.</div>
+          <div style="font-size:8.3pt;"><strong>3. Register Exceptions Early:</strong> Contact <strong>[Health / 504 / IEP contact]</strong> before day one (or anytime a need arises) so passes are ready quietly.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Phone-Free Schools Implementation Kit | docs/family-communication-and-faq.html</span>
+      <span>CC BY 4.0 | Translate into top district home languages</span>
+    </footer>
+  </div>
+</body>
+</html>

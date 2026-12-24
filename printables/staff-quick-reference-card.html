@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Quick Reference Card | Phone-Free Schools Implementation Kit</title>
+  <style>
+    :root { --accent: #B8432E; --stripe: #1E293B; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.28;
+      color: #1E293B;
+      background: #E8E2D8;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(30, 41, 59, 0.16); border-radius: 6px; }
+    }
+    @media screen and (max-width: 860px) {
+      body { padding: 10px 8px; }
+      .page { width: 100%; min-width: 0; min-height: 0; padding: 12px 10px; }
+      .page .card-header, .page .card-footer { flex-direction: column; align-items: flex-start; }
+      .page .tagline-box { width: 100%; }
+      .page .grid-2, .page .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .page .step-flow { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      .page .table-scroll { overflow-x: auto; }
+      .page .table-scroll table.mini { min-width: 520px; }
+      .page { overflow-wrap: anywhere; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      .skip-link { display: none !important; }
+    }
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 12px;
+      z-index: 100;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9pt;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid #B8432E; outline-offset: 2px; border-radius: 3px; }
+    main#main-content:focus { outline: none; }
+    .card-header {
+      background: var(--accent, #1E293B);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FAF8F5;
+      color: var(--accent, #1E293B);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 15.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8pt; color: #FFFFFF; margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.55in;
+      flex-shrink: 0;
+      font-size: 8.2pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #B8432E); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #D6CFC4;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E293B));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--sand { background: #FAF8F5; border-color: #D6CFC4; --panel-accent: #1E293B; }
+    .panel--sage { background: #EFF7F4; border-color: #B8D9CE; --panel-accent: #2E6F5E; }
+    .panel--terracotta { background: #FDF3F0; border-color: #ECC1B7; --panel-accent: #B8432E; }
+    .panel-head {
+      font-size: 8.7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E293B));
+      margin-bottom: 4.5px;
+    }
+    .panel--sage .panel-head { color: #235649; }
+    .panel--terracotta .panel-head { color: #963422; }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.4pt; }
+    p.body-sm { font-size: 8.4pt; margin-bottom: 4px; }
+    p.body-sm:last-child { margin-bottom: 0; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+    table.mini th, table.mini td { border: 1px solid #D6CFC4; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F3EFE9; font-weight: 700; color: #1E293B; }
+    .lvl-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.6pt; }
+    .lvl-1 { background: #EFF7F4; color: #235649; border: 1px solid #2E6F5E; }
+    .lvl-2 { background: #F1F4F8; color: #1E293B; border: 1px solid #334155; }
+    .lvl-3 { background: #FDF3F0; color: #963422; border: 1px solid #B8432E; }
+    .lvl-4 { background: #B8432E; color: #FFFFFF; }
+    .step-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .step-box { background: #FAF8F5; border: 1.2px solid #D6CFC4; border-top: 3px solid #2E6F5E; border-radius: 6px; padding: 5.5px 6px; font-size: 7.8pt; }
+    .step-num { display: inline-block; background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 7.2pt; padding: 1px 5px; border-radius: 999px; margin-bottom: 3px; }
+    .step-title { font-weight: 800; color: #1E293B; margin-bottom: 2px; font-size: 8pt; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #D6CFC4;
+      background: #FAF8F5;
+      font-size: 8.2pt;
+      line-height: 1.35;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #D6CFC4;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.4pt;
+      color: #4B5563;
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Classroom &amp; Substitute Desk Card</span>
+        <h1>Staff Quick Reference: Calm Phone-Free Routines</h1>
+        <div class="meta">[School name] | Storage Method: ___________________ | Main Office Ext.: ________ | Policy Hours: ________________</div>
+      </div>
+      <div class="tagline-box"><strong>Consistency Beats Intensity:</strong> Calm, neutral, 100% predictable routines end power struggles. <strong>Never</strong> physically grab a phone from a student's hand or pocket.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="panel panel--sand">
+        <h2 class="panel-head">1. Verbatim Neutral De-Escalation Scripts (Flat, Calm Voice; Zero Lecturing)</h2>
+        <div class="table-scroll" role="region" aria-label="Table: Verbatim Neutral De-Escalation Scripts" tabindex="0">
+        <table class="mini">
+          <thead>
+            <tr><th scope="col" style="width:20%">Situation</th><th scope="col" style="width:52%">What to Say (Exact Script)</th><th scope="col" style="width:28%">What to Avoid</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>First Reminder</strong><br>(Private &amp; Quick)</td>
+              <td><em>(Quiet voice near desk)</em> "Quick reminder, phones stay off and away during the school day. Please put it in your [Storage method] now. Thank you." <em>(Walk away immediately.)</em></td>
+              <td>Calling out across the room, sighing, or hovering over the desk.</td>
+            </tr>
+            <tr>
+              <td><strong>Second Reminder</strong><br>(Same Day / Period)</td>
+              <td>"I see the phone is still out. Our school routine is that it goes into [Locked bin / Office sleeve] until [End of period / Dismissal]. Please power it off and place it in the sleeve here."</td>
+              <td>Reaching for the phone, negotiating ("finish one text"), or lecturing.</td>
+            </tr>
+            <tr>
+              <td><strong>Refusal or Escalation</strong></td>
+              <td>"I'm not going to argue or take anything from your hands. You have two choices: place the phone in the sleeve and stay in class, or step into the hall to talk with [Admin/Dean]. Take 10 seconds to decide." <em>(If refusal continues, call office quietly and resume teaching.)</em></td>
+              <td>Raising volume, blocking the doorway, threatening suspension, or engaging peers.</td>
+            </tr>
+            <tr>
+              <td><strong>Hallway / Cafeteria Transition</strong></td>
+              <td>"Hey [Name], friendly reminder, devices stay off and away until dismissal. Let's tuck that away right now. Thanks!" <em>(If Authorized Pass shown:)</em> "Got it, thank you." <em>(Move on.)</em></td>
+              <td>Asking why a student has a pass or taking a loose phone in a crowd.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">2. Graduated, Restorative-Aligned Response Ladder (Kit Default, Confirm Locally)</h2>
+        <div class="table-scroll" role="region" aria-label="Table: Graduated, Restorative-Aligned Response Ladder" tabindex="0">
+        <table class="mini">
+          <thead>
+            <tr><th scope="col" style="width:14%">Level</th><th scope="col" style="width:24%">Trigger</th><th scope="col" style="width:32%">Storage &amp; Action</th><th scope="col" style="width:30%">Restorative / Family Step</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="lvl-tag lvl-1">Level 1</span></td><td>1st occurrence</td><td>Private verbal reminder; student powers off and stores device immediately.</td><td>Zero class time lost; brief positive acknowledgment.</td></tr>
+            <tr><td><span class="lvl-tag lvl-2">Level 2</span></td><td>2nd occurrence / repeat same day</td><td>Student places powered-off device in labeled sleeve; locked in main office until dismissal.</td><td>2-minute reflection slip at dismissal pickup; courtesy family notice.</td></tr>
+            <tr><td><span class="lvl-tag lvl-3">Level 3</span></td><td>3rd occurrence</td><td>Locked in main office; released to parent/guardian or pre-authorized adult (flexible hours).</td><td>Calm administrator/counselor call to partner on daily habits.</td></tr>
+            <tr><td><span class="lvl-tag lvl-4">Level 4</span></td><td>4th+ or persistent refusal</td><td>Structured 10-day morning office check-in with clear earn-back goal.</td><td>Collaborative family/counselor support plan; avoid suspension as first response.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--sage">
+          <h2 class="panel-head">3. Medical, IEP &amp; 504 Exception Hard Rules</h2>
+          <ul class="list">
+            <li><strong>Check discreetly first:</strong> Review your confidential SIS flag (<code>AD-1</code>) or sealed substitute list (permission only, never diagnosis).</li>
+            <li><strong>Zero stigma, zero outing:</strong> Medical devices may stay on with Bluetooth/alerts; never ask a student to explain a diagnosis or IEP in front of peers.</li>
+            <li><strong>NEVER confiscate a medical device:</strong> Allow prompt nurse visits on alerts; redirect recreational misuse privately and notify nurse/case manager.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--terracotta">
+          <h2 class="panel-head">4. Chain-of-Custody &amp; Substitute Quick Routine</h2>
+          <ul class="list">
+            <li><strong>Zero physical grabs:</strong> Student powers off device and places it in a padded labeled sleeve.</li>
+            <li><strong>Condition check:</strong> Note any pre-existing screen crack with student present; lock in main-office cabinet; require signed pickup receipt.</li>
+            <li><strong>Substitute 15-sec start:</strong> "Just like every day at [School name], please confirm phones, smartwatches, and earbuds are off and stored." Give 1 reminder; call office on refusal.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>Adult Modeling Norm:</strong> Staff keep personal phones silenced and out of sight during instruction and duty. When checking a school emergency alert or office message in view of students, narrate briefly ("Checking a message from the main office") so expectations feel fair and transparent.
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Phone-Free Schools Implementation Kit | docs/staff-enforcement-guide.html</span>
+      <span>CC BY 4.0 | Place in every classroom &amp; substitute binder</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Documentation Hub
+
+Welcome to the **Phone-Free Schools Implementation Kit**, an open-source, district-neutral, and vendor-neutral K-12 toolkit for designing, adopting, communicating, and sustaining phone-free school policies.
+
+This kit sits alongside the **District AI Guidelines Kit**, the **District Technology Guidelines Kit**, the **Edtech Vendor Evaluation Kit**, and the **Cybersecurity Tabletop and Incident Response Kit**, giving school districts practical operational resources grounded in verified national research, federal civil rights law, and a 52-jurisdiction legislative tracker. The routines and processes in this kit are a practical compilation of existing peer-reviewed research, national health advisories, and K-12 practitioner guidance, translated into repeatable school workflows. They are not drawn from a single study and are not a proprietary clinical program. See [Sources and Attribution](sources.md) for every citation.
+
+> **Not legal advice:** Policy templates, federal disability citations, and state law summaries in this kit support district planning and local governance. Always verify current state statutes, state department of education rules, collective bargaining agreements, and civil rights obligations with your district's legal counsel before adopting or enforcing policy changes.
+
+## Core Implementation Guides
+
+| Guide | What It Provides | Companion Templates & Printables |
+| :--- | :--- | :--- |
+| **[Policy Options & Templates](policy-options-and-templates.md)** | Side-by-side comparison of Bell-to-Bell ("Away for the Day"), Instructional-Time-Only, and Grade-Banded (K-5, 6-8, 9-12) policies covering phones, smartwatches, earbuds, and personal tablets; vendor-neutral storage comparison; ready-to-adopt Board Policy and Administrative Regulation templates. | [Decision Matrix HTML](../printables/bell-to-bell-vs-grade-banded-comparison.html) \| [Decision Matrix PDF](../printables/bell-to-bell-vs-grade-banded-comparison.pdf) \| [Board Policy Template](../templates/board-policy-template.md) |
+| **[Medical & IEP Exception Workflows](medical-iep-exception-workflows.md)** | Legally grounded operational workflows for IDEA (`34 CFR 300.5`), Section 504 (`34 CFR 104.33`), ADA Title II (`28 CFR Part 35`), Individualized Healthcare Plans (IHPs), and Multilingual/English Learner translation accommodations, with a discreet, stigma-free verification flowchart. | [Workflow One-Pager HTML](../printables/medical-iep-exception-workflow.html) \| [Workflow One-Pager PDF](../printables/medical-iep-exception-workflow.pdf) \| [Exception Form](../templates/medical-iep-exception-form.md) |
+| **[Staff Enforcement Guide](staff-enforcement-guide.md)** | The "consistency beats intensity" principle, verbatim de-escalation scripts, a graduated restorative response ladder, discipline equity monitoring, chain-of-custody collection and locked storage rules, substitute teacher routine, and adult modeling norms. | [Staff Quick Card HTML](../printables/staff-quick-reference-card.html) \| [Staff Quick Card PDF](../printables/staff-quick-reference-card.pdf) \| [Enforcement Log CSV](../templates/enforcement-log-template.csv) |
+| **[Family Communication & FAQ](family-communication-and-faq.md)** | 90-day pre-launch communication timeline, plain-language Family FAQ (including lockdowns and emergencies, medical needs, after-school logistics, smartwatches/earbuds, and device collection), three launch letter templates, and translation tips. | [Family FAQ One-Pager HTML](../printables/family-one-pager-faq.html) \| [Family FAQ One-Pager PDF](../printables/family-one-pager-faq.pdf) \| [Launch Letters](../templates/family-launch-letters.md) |
+| **[50-State (+ D.C. & PR) Law Tracker](state-law-tracker.md)** | Searchable, filterable dataset of school phone laws, executive orders, state board policies, guidance, and local-control status across all 52 U.S. jurisdictions as of December 2026. | [State Law Tracker CSV](../templates/state-law-tracker.csv) \| [Rollout 90-Day Checklist CSV](../templates/rollout-90-day-checklist.csv) |
+
+## Supporting Guides and Templates
+
+| Resource | Purpose |
+| :--- | :--- |
+| **[Using This Kit with AI Assistants](using-with-ai-tools.md)** | Strict student-privacy rules (never upload student names, IEPs, 504 plans, medical records, IHPs, or student discipline logs), platform setup instructions, and seven kit-specific starter prompts. |
+| **[Sources and Attribution](sources.md)** | Verified directory of every legislative tracker, federal regulation, behavior, well-being, and youth media research source, national health advisory, and state/practitioner implementation guide cited in this kit. |
+| **[Customize This Kit](../CUSTOMIZE.md)** | Step-by-step instructions to verify state law, replace bracketed placeholders, pre-register medical/IEP exceptions, and run your 90-day rollout. |
+| **[Board Policy Template](../templates/board-policy-template.md)** | Standalone editable board policy with bracketed Bell-to-Bell and Grade-Banded options ready for legal counsel review. |
+| **[Medical & IEP Exception Form](../templates/medical-iep-exception-form.md)** | Standardized request, review, discreet identification pass, and annual renewal template. |
+| **[Family Launch Letters](../templates/family-launch-letters.md)** | Three ready-to-send family communication templates plus plain-language FAQ handout text. |
+
+## Quick Start by District Role
+
+- **Superintendent or School Board Member:** Start with the [State Law Tracker](state-law-tracker.md) to check your state mandate or guidance, review [Policy Options & Templates](policy-options-and-templates.md), and print the [Decision Matrix PDF](../printables/bell-to-bell-vs-grade-banded-comparison.pdf) for your board study session.
+- **Building Principal or Assistant Principal:** Read [Staff Enforcement Guide](staff-enforcement-guide.md), set up [templates/rollout-90-day-checklist.csv](../templates/rollout-90-day-checklist.csv), establish locked chain-of-custody storage in the main office, and review monthly equity data using [templates/enforcement-log-template.csv](../templates/enforcement-log-template.csv).
+- **School Nurse, Special Education Director, or Section 504 Coordinator:** Open [Medical & IEP Exception Workflows](medical-iep-exception-workflows.md), print [printables/medical-iep-exception-workflow.pdf](../printables/medical-iep-exception-workflow.pdf), and adapt [templates/medical-iep-exception-form.md](../templates/medical-iep-exception-form.md) so returning students with medical or AT accommodations are set up before day one.
+- **Classroom Teacher, Substitute, or Hall Monitor:** Print [printables/staff-quick-reference-card.pdf](../printables/staff-quick-reference-card.pdf) for your desk and substitute binder, and practice the four verbatim scripts in [Staff Enforcement Guide](staff-enforcement-guide.md).
+- **Communications Lead or Family Engagement Coordinator:** Follow the 90-day timeline in [Family Communication & FAQ](family-communication-and-faq.md), localize [templates/family-launch-letters.md](../templates/family-launch-letters.md), and distribute translated versions of [printables/family-one-pager-faq.pdf](../printables/family-one-pager-faq.pdf).

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical &amp; IEP Exception Workflow One-Pager | Phone-Free Schools Implementation Kit</title>
+  <style>
+    :root { --accent: #2E6F5E; --stripe: #1E293B; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.28;
+      color: #1E293B;
+      background: #E8E2D8;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(30, 41, 59, 0.16); border-radius: 6px; }
+    }
+    @media screen and (max-width: 860px) {
+      body { padding: 10px 8px; }
+      .page { width: 100%; min-width: 0; min-height: 0; padding: 12px 10px; }
+      .page .card-header, .page .card-footer { flex-direction: column; align-items: flex-start; }
+      .page .tagline-box { width: 100%; }
+      .page .grid-2, .page .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .page .step-flow { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      .page .table-scroll { overflow-x: auto; }
+      .page .table-scroll table.mini { min-width: 520px; }
+      .page { overflow-wrap: anywhere; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      .skip-link { display: none !important; }
+    }
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 12px;
+      z-index: 100;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9pt;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid #B8432E; outline-offset: 2px; border-radius: 3px; }
+    main#main-content:focus { outline: none; }
+    .card-header {
+      background: var(--accent, #1E293B);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FAF8F5;
+      color: var(--accent, #1E293B);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 15.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8pt; color: #FFFFFF; margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.55in;
+      flex-shrink: 0;
+      font-size: 8.2pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #B8432E); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #D6CFC4;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E293B));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--sand { background: #FAF8F5; border-color: #D6CFC4; --panel-accent: #1E293B; }
+    .panel--sage { background: #EFF7F4; border-color: #B8D9CE; --panel-accent: #2E6F5E; }
+    .panel--terracotta { background: #FDF3F0; border-color: #ECC1B7; --panel-accent: #B8432E; }
+    .panel-head {
+      font-size: 8.7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E293B));
+      margin-bottom: 4.5px;
+    }
+    .panel--sage .panel-head { color: #235649; }
+    .panel--terracotta .panel-head { color: #963422; }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.4pt; }
+    p.body-sm { font-size: 8.4pt; margin-bottom: 4px; }
+    p.body-sm:last-child { margin-bottom: 0; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+    table.mini th, table.mini td { border: 1px solid #D6CFC4; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F3EFE9; font-weight: 700; color: #1E293B; }
+    .lvl-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.6pt; }
+    .lvl-1 { background: #EFF7F4; color: #235649; border: 1px solid #2E6F5E; }
+    .lvl-2 { background: #F1F4F8; color: #1E293B; border: 1px solid #334155; }
+    .lvl-3 { background: #FDF3F0; color: #963422; border: 1px solid #B8432E; }
+    .lvl-4 { background: #B8432E; color: #FFFFFF; }
+    .step-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .step-box { background: #FAF8F5; border: 1.2px solid #D6CFC4; border-top: 3px solid #2E6F5E; border-radius: 6px; padding: 5.5px 6px; font-size: 7.8pt; }
+    .step-num { display: inline-block; background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 7.2pt; padding: 1px 5px; border-radius: 999px; margin-bottom: 3px; }
+    .step-title { font-weight: 800; color: #1E293B; margin-bottom: 2px; font-size: 8pt; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #D6CFC4;
+      background: #FAF8F5;
+      font-size: 8.2pt;
+      line-height: 1.35;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #D6CFC4;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.4pt;
+      color: #4B5563;
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Nurses, IEP/504 Leads &amp; Principals</span>
+        <h1>Medical, IEP, Section 504 &amp; Translation Exception Workflow</h1>
+        <div class="meta">[District name] | Federal Authorities: IDEA (34 CFR 300.5), Section 504 (34 CFR 104.33), ADA Title II (28 CFR Part 35)</div>
+      </div>
+      <div class="tagline-box"><strong>Core Compliance Rule:</strong> Federal disability protections require following IEPs/504 plans and modifying phone rules as needed. <strong>Never</strong> delay acute medical access or confiscate a medical device.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="panel panel--sand">
+        <h2 class="panel-head">1. Six-Step Operational Exception Workflow</h2>
+        <div class="step-flow">
+          <div class="step-box">
+            <span class="step-num">Step 1</span>
+            <div class="step-title">Trigger / Audit</div>
+            Pre-year IEP/504/IHP audit (Day -30), family request, or nurse referral.
+          </div>
+          <div class="step-box" style="border-top-color:#B8432E;">
+            <span class="step-num" style="background:#B8432E;">Step 2</span>
+            <div class="step-title">Urgent Triage</div>
+            Acute medical need (CGM, seizure, cardiac)? Issue <strong>same-day interim pass</strong> immediately.
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 3</span>
+            <div class="step-title">Team Review</div>
+            IEP, 504, Nurse, or ML team documents device, alerts, connectivity, backups &amp; settings (5 to 10 days).
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 4</span>
+            <div class="step-title">Discreet ID</div>
+            Issue neutral <strong>Authorized Device Pass</strong> + SIS code <code>AD-1</code>. Zero diagnosis printed.
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 5</span>
+            <div class="step-title">Staff Notice</div>
+            Notify teachers (SIS), subs (sealed sheet), coaches &amp; bus drivers with permission only.
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 6</span>
+            <div class="step-title">Annual Renewal</div>
+            Roll over plans pre-year and hand off during elementary-middle-high transitions.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-head">2. Legal Foundations, Telemetry Mechanics &amp; Qualifying Categories</h2>
+        <div class="table-scroll" role="region" aria-label="Table: Legal Foundations, Telemetry Mechanics &amp; Qualifying Categories" tabindex="0">
+        <table class="mini">
+          <thead>
+            <tr><th scope="col" style="width:20%">Authority / Category</th><th scope="col" style="width:19%">Citation / Basis</th><th scope="col" style="width:39%">Common K-12 Devices &amp; Everyday Needs</th><th scope="col" style="width:22%">Lead Owner</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>IDEA Assistive Technology</strong></td><td>34 CFR 300.5; ED Jan 2024 AT Guidance</td><td>AAC communication apps, speech-to-text, magnification, Bluetooth hearing-aid/cochlear-implant controls, executive-function tools across classes, lunch &amp; transitions.</td><td>IEP Case Manager / Special Ed Lead</td></tr>
+            <tr><td><strong>Section 504 &amp; IHP Medical</strong></td><td>34 CFR 104.33; OCR Disability FAQ</td><td>CGMs &amp; insulin pumps (powered on, Bluetooth/Wi-Fi for follower apps, audible/vibrating alerts, nurse pass), seizure/cardiac relay wearables, sensory/anxiety plans.</td><td>School Nurse &amp; Section 504 Coordinator</td></tr>
+            <tr><td><strong>ADA Title II Modification</strong></td><td>28 CFR Part 35</td><td>Reasonable modification of lockable-pouch, locker, powered-off, field-trip, athletics, or documented testing rules so disability access stays uninterrupted.</td><td>504 / ADA Coordinator &amp; Principal</td></tr>
+            <tr><td><strong>ML/EL Translation</strong></td><td>State statute / written local rule</td><td>Targeted written translation/interpretation exception across classes and transitions when district-issued tools cannot meet an immediate need.</td><td>Multilingual / EL Coordinator</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--sage">
+          <h2 class="panel-head">3. Privacy, Settings &amp; Continuity Safeguards</h2>
+          <ul class="list">
+            <li><strong>Permission only, never diagnosis:</strong> Neutral passes and sealed sub/coach/bus sheets state the operational rule (e.g., "May keep phone on with alerts; allow nurse pass"), never a diagnosis unless needed for emergency health response.</li>
+            <li><strong>All settings &amp; testing days:</strong> Exceptions travel across classes, lunch, buses, field trips, athletics, and testing (following documented assessment procedures, e.g., face-down on proctor desk within Bluetooth range).</li>
+            <li><strong>Dead battery, lost, or broken device:</strong> Document safe charging, health-office backup receiver/meter, or loaner AT device and notify parents promptly.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--terracotta">
+          <h2 class="panel-head">4. Misuse, Disputed Denials &amp; Emergencies</h2>
+          <ul class="list">
+            <li><strong>NEVER confiscate a medical device:</strong> Redirect recreational misuse privately; if persistent, escort student <em>with</em> device to nurse/admin and partner with family on Focus/app limits.</li>
+            <li><strong>Disputed denials:</strong> Provide written reason + IEP/504 review or appeal path; keep an interim medical pass active during review for acute health needs.</li>
+            <li><strong>Lockouts, lockdowns, evacuations &amp; drills:</strong> Life safety first (never delay exit for stored phones). Keep medical devices on student/desk, carry portable pouch unlockers, and bring health-office go-bag backups.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>Pre-Year Verification Contacts:</strong> School Nurse: ________________________ | Section 504 Coordinator: ________________________ | Special Education / IEP Lead: ________________________ | ML/EL Coordinator: ________________________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Phone-Free Schools Implementation Kit | docs/medical-iep-exception-workflows.html</span>
+      <span>CC BY 4.0 | Not legal advice; confirm with counsel</span>
+    </footer>
+  </div>
+</body>
+</html>

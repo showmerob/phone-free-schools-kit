@@ -1,0 +1,6 @@
+incident_id,date,school_level,grade_band,location_type,device_type,response_level,preexisting_damage_checked,chain_of_custody_logged,pickup_by,pickup_flexibility_offered,restorative_followup,exception_check_confirmed,notes_non_pii
+INC-001,2026-09-02,Middle,6-8,Classroom,Smartphone,Level 1 - Verbal Reminder,N/A,No,N/A,N/A,No,Yes,Student stored device immediately after quiet reminder
+INC-002,2026-09-03,Middle,6-8,Hallway,Wireless Earbuds,Level 2 - Office Safe Keeping,Yes,Yes,Student at Dismissal,N/A,Yes - 2 min reflection,Yes,Locked in main office cabinet; returned signed at 3:15 PM
+INC-003,2026-09-08,High,9-12,Classroom,Smartphone,Level 3 - Family Pickup,Yes,Yes,Parent/Guardian,Yes - 7:30 AM next-day option,Yes - Counselor check-in,Yes,Calm parent call; agreed to turn off social media notifications
+INC-004,2026-09-12,High,9-12,Cafeteria,Smartwatch,Level 1 - Verbal Reminder,N/A,No,N/A,N/A,No,Yes,Switched to School Time mode after neutral script
+INC-005,2026-09-15,Middle,6-8,Classroom,Smartphone,Level 4 - Habit Support Plan,Yes,Yes,Parent/Guardian,Yes - Pre-authorized relative,Yes - 10-day morning check-in,Yes,Voluntary morning check-in plan agreed with family; zero lost class time

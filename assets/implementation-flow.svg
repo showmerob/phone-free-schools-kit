@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 278" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Phone-Free Schools Implementation Flow</title>
+  <desc id="flow-desc">Six-stage Phone-Free Schools Implementation Flow across two rows. Phase A Plan, Adopt, and Protect Student Rights covers 1 Check State Law, 2 Select Model and Storage, and 3 Medical and IEP Workflows. Phase B Communicate, Launch, and Sustain Equitably covers 4 90-Day Family Rollout, 5 Calm Staff Routines, and 6 Monitor Equity and Refine, anchored by a foundation bar citing IDEA 34 CFR 300.5, Section 504 34 CFR 104.33, ADA Title II 28 CFR Part 35, and the 50-State plus D.C. and Puerto Rico Tracker.</desc>
+  <rect x="0" y="0" width="980" height="278" rx="14" fill="#FAF8F5" stroke="#D6CFC4" stroke-width="1.5"/>
+
+  <!-- Row 1 -->
+  <text x="28" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#1E293B" letter-spacing="0.06em">PHASE A: PLAN, ADOPT, AND PROTECT STUDENT RIGHTS (LEGAL, POLICY, EXCEPTIONS)</text>
+
+  <rect x="28" y="42" width="286" height="72" rx="9" fill="#1E293B"/>
+  <text x="44" y="67" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">1. Check State Law</text>
+  <text x="44" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">Review 52-jurisdiction tracker,</text>
+  <text x="44" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">verify rules with DOE and counsel</text>
+
+  <path d="M 320 78 L 340 78" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="340,73 349,78 340,83" fill="#64748B"/>
+
+  <rect x="354" y="42" width="282" height="72" rx="9" fill="#334155"/>
+  <text x="370" y="67" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">2. Select Model &amp; Storage</text>
+  <text x="370" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">Compare Bell-to-Bell vs. Grade-Banded</text>
+  <text x="370" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">and vendor-neutral storage options</text>
+
+  <path d="M 642 78 L 662 78" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="662,73 671,78 662,83" fill="#64748B"/>
+
+  <rect x="676" y="42" width="276" height="72" rx="9" fill="#2E6F5E"/>
+  <text x="692" y="67" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">3. Medical &amp; IEP Workflows</text>
+  <text x="692" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E6F4F0">Pre-register IDEA, 504, ADA &amp; IHP</text>
+  <text x="692" y="102" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E6F4F0">discreet passes before day one</text>
+
+  <!-- Row 2 -->
+  <text x="28" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#B8432E" letter-spacing="0.06em">PHASE B: COMMUNICATE, LAUNCH, AND SUSTAIN EQUITABLY (FAMILIES, STAFF, EQUITY)</text>
+
+  <rect x="28" y="154" width="286" height="72" rx="9" fill="#B8432E"/>
+  <text x="44" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">4. 90-Day Family Rollout</text>
+  <text x="44" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#FCEAE6">Listening nights, emergency alert FAQ,</text>
+  <text x="44" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#FCEAE6">and translated family launch letters</text>
+
+  <path d="M 320 190 L 340 190" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="340,185 349,190 340,195" fill="#64748B"/>
+
+  <rect x="354" y="154" width="282" height="72" rx="9" fill="#334155"/>
+  <text x="370" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">5. Calm Staff Routines</text>
+  <text x="370" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">Verbatim scripts, restorative ladder,</text>
+  <text x="370" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">locked chain of custody &amp; sub cards</text>
+
+  <path d="M 642 190 L 662 190" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="662,185 671,190 662,195" fill="#64748B"/>
+
+  <rect x="676" y="154" width="276" height="72" rx="9" fill="#2E6F5E"/>
+  <text x="692" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#FFFFFF">6. Monitor Equity &amp; Refine</text>
+  <text x="692" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E6F4F0">30-day family/staff/student survey</text>
+  <text x="692" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#E6F4F0">and monthly equity log review</text>
+
+  <!-- Foundation bar -->
+  <rect x="28" y="238" width="924" height="28" rx="6" fill="#E8E2D8"/>
+  <text x="490" y="256" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">GROUNDED IN: IDEA 34 CFR 300.5  |  SECTION 504 34 CFR 104.33  |  ADA TITLE II 28 CFR PART 35  |  50-STATE + D.C. + PR TRACKER</text>
+</svg>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50-State (+ D.C. &amp; Puerto Rico) School Phone-Law Tracker | Phone-Free Schools Implementation Kit</title>
+  <meta name="description" content="50-State (+ D.C. &amp; Puerto Rico) School Phone-Law Tracker - Phone-Free Schools Implementation Kit">
+  <link rel="icon" href="../assets/kit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="wide-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="../index.html">
+        <img class="site-brand-icon" src="../assets/kit-icon.svg" alt="" aria-hidden="true" width="34" height="34">
+        <span>Phone-Free Schools Implementation Kit</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link" href="policy-options-and-templates.html">Policy</a>
+        <a class="header-link" href="medical-iep-exception-workflows.html">Exceptions</a>
+        <a class="header-link" href="staff-enforcement-guide.html">Staff Guide</a>
+        <a class="header-link" href="family-communication-and-faq.html">Families</a>
+        <a class="header-link" href="state-law-tracker.html" aria-current="page">State Laws</a>
+        <a class="header-link" href="using-with-ai-tools.html">AI Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mobile-nav-wrap">
+    <details class="mobile-nav-details">
+      <summary class="mobile-nav-summary">Browse kit navigation</summary>
+      <div class="mobile-nav-body">
+        <nav aria-label="Site navigation (mobile)">
+<div class="nav-group nav-group--primary">
+<p class="nav-group-title">Start here</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<p class="nav-group-title">Policy &amp; state laws</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="policy-options-and-templates.html">Policy options &amp; templates</a></li>
+<li><a class="nav-link" href="state-law-tracker.html" aria-current="page">50-state law tracker</a></li>
+<li><a class="nav-link" href="../templates/board-policy-template.html">Board policy template</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--sage">
+<p class="nav-group-title">Exceptions &amp; equity</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="medical-iep-exception-workflows.html">Medical &amp; IEP workflows</a></li>
+<li><a class="nav-link" href="../templates/medical-iep-exception-form.html">Exception request form</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<p class="nav-group-title">Staff &amp; families</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="staff-enforcement-guide.html">Staff enforcement guide</a></li>
+<li><a class="nav-link" href="family-communication-and-faq.html">Family communication &amp; FAQ</a></li>
+<li><a class="nav-link" href="../templates/family-launch-letters.html">Family launch letters</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<p class="nav-group-title">Sources &amp; project</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+        </nav>
+      </div>
+    </details>
+  </div>
+
+  <div class="site-shell">
+    <aside class="sidebar-desktop" aria-label="Kit sections">
+      <nav aria-label="Site navigation">
+<div class="nav-group nav-group--primary">
+<p class="nav-group-title">Start here</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../README.html">About this kit</a></li>
+<li><a class="nav-link" href="index.html">Documentation hub</a></li>
+<li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
+<li><a class="nav-link" href="using-with-ai-tools.html">Use with AI assistants</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--accent">
+<p class="nav-group-title">Policy &amp; state laws</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="policy-options-and-templates.html">Policy options &amp; templates</a></li>
+<li><a class="nav-link" href="state-law-tracker.html" aria-current="page">50-state law tracker</a></li>
+<li><a class="nav-link" href="../templates/board-policy-template.html">Board policy template</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--sage">
+<p class="nav-group-title">Exceptions &amp; equity</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="medical-iep-exception-workflows.html">Medical &amp; IEP workflows</a></li>
+<li><a class="nav-link" href="../templates/medical-iep-exception-form.html">Exception request form</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--secondary">
+<p class="nav-group-title">Staff &amp; families</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="staff-enforcement-guide.html">Staff enforcement guide</a></li>
+<li><a class="nav-link" href="family-communication-and-faq.html">Family communication &amp; FAQ</a></li>
+<li><a class="nav-link" href="../templates/family-launch-letters.html">Family launch letters</a></li>
+</ul>
+</div>
+<div class="nav-group nav-group--neutral">
+<p class="nav-group-title">Sources &amp; project</p>
+<ul class="nav-list">
+<li><a class="nav-link" href="sources.html">Sources and attribution</a></li>
+<li><a class="nav-link" href="../CONTRIBUTING.html">Contributing</a></li>
+<li><a class="nav-link" href="../CHANGELOG.html">Changelog</a></li>
+<li><a class="nav-link" href="../LICENSE-CONTENT.html">Content license</a></li>
+</ul>
+</div>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-column" tabindex="-1">
+      <article class="doc-card">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><span>Policy &amp; state laws</span></li><li aria-current="page"><span>50-state law tracker</span></li></ol></nav>
+        <div class="page-header">
+          <div class="journey-header">
+  <div class="journey-meta">
+    <span class="step-pill step-pill--accent">Stage 1: Legal Context</span>
+    <span class="journey-step-label">Focus: State Law</span>
+  </div>
+  <div class="journey-bar journey-bar--accent" role="img" aria-label="Stage 1: Legal Context: Implementation stages State Law"><span class="journey-seg is-current" title="State Law"></span><span class="journey-seg" title="Policy &amp; Storage"></span><span class="journey-seg" title="Exceptions"></span><span class="journey-seg" title="Family Rollout"></span><span class="journey-seg" title="Staff Routines"></span><span class="journey-seg" title="Equity Review"></span></div>
+</div>
+          <h1 class="page-title">50-State (+ D.C. &amp; Puerto Rico) School Phone-Law Tracker</h1>
+        </div>
+        
+        <nav class="page-toc" aria-label="On this page">
+  <h2 class="page-toc-title">On this page</h2>
+  <ul class="page-toc-list">
+    <li><a class="page-toc-link" href="#national-summary-verified-december-2026">National Summary (Verified December 2026)</a></li>
+<li><a class="page-toc-link" href="#searchable-52-jurisdiction-tracker">Searchable 52-Jurisdiction Tracker</a></li>
+<li><a class="page-toc-link" href="#how-to-submit-a-state-law-tracker-update-pull-request">How to Submit a State Law Tracker Update (Pull Request)</a></li>
+<li><a class="page-toc-link" href="#related-kit-resources">Related Kit Resources</a></li>
+  </ul>
+</nav>
+        <div class="doc-content">
+<p>This tracker indexes school personal electronic device legislation, executive orders, state board policies, state guidance, and local-control status across all <strong>50 U.S. states, Washington, D.C., and Puerto Rico (52 jurisdictions)</strong>, verified as of <strong>December 24, 2026</strong>.</p>
+<div class="callout callout-warning">
+<svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div class="callout-body">
+<p><strong>Warning: Verify with your State Department of Education and local legal counsel</strong></p>
+<p>State school cellphone laws change frequently during legislative sessions, and state departments of education regularly issue updated model policies, effective-date timelines, and grant rules. This tracker is an informational starting point, not legal advice. Always verify current statutory text, administrative regulations, and compliance deadlines directly with your state education agency and district legal counsel.</p>
+</div>
+</div>
+<blockquote>
+<p><strong>Companion reference: Rob Dickson&#39;s 50-state K-12 research dashboard</strong></p>
+<p>For ongoing monthly archive snapshots, side-by-side state comparisons, and links to primary sources, see the <a href="https://showmerob.com/research/" rel="noopener">50-state K-12 research dashboard<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (&quot;Education policy by state&quot;). Choose <strong>Personal devices</strong> in its Map topic selector, or open it directly at <a href="https://showmerob.com/research/?topic=device" rel="noopener">showmerob.com/research/?topic=device<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a>. In the December 2026 archive, 40 states are recorded with bell-to-bell or instructional-time rules across the 50 states, with Washington, D.C. listed separately, and the <a href="https://showmerob.com/research/elementary-device-policy-50-states-2026/" rel="noopener">elementary device study<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> covers the elementary and K-8 angle. Each snapshot shows what the research recorded at the time, so always check the linked original sources for current rules.</p>
+</blockquote>
+<h2 id="national-summary-verified-december-2026">National Summary (Verified December 2026)<a class="heading-anchor" href="#national-summary-verified-december-2026" aria-label="Link to section: National Summary (Verified December 2026)">#</a></h2>
+<p>Primary legislative data comes from the National Conference of State Legislatures (NCSL) tracker <em>&quot;Enacted State Legislation: Cellphone Use in Schools&quot;</em> (updated November 25, 2026), supplemented with Massachusetts S.3315 (<em>An Act to Promote Student Learning and Mental Health</em>, signed December 17, 2026), Oregon Executive Order 25-09 (2025), Hawaii Board of Education statewide policy (2026, effective SY 2026-2027), and the Connecticut State Board of Education 2026 position statement. See <a href="sources.html">Sources and Attribution</a> for every official URL.</p>
+<div class="table-wrap" role="region" aria-label="Table: National Summary (Verified December 2026)" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Policy Category</th>
+<th scope="col" style="text-align:center">Jurisdiction Count</th>
+<th scope="col" style="text-align:left">Jurisdictions &amp; Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Enacted Legislation</strong></td>
+<td style="text-align:center"><strong>46</strong> <em>(44 states + D.C. + PR)</em></td>
+<td style="text-align:left">43 states, Washington, D.C., and Puerto Rico tracked by NCSL (Nov 25, 2026) plus Massachusetts S.3315 (signed Dec 17, 2026). Includes local policy mandates, state guidance/model policy provisions, and storage funding/grant programs. (Washington&#39;s enacted statutes are permissive/guidance-based.)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Executive Order / State Board Policy</strong></td>
+<td style="text-align:center"><strong>2</strong> <em>(2 states)</em></td>
+<td style="text-align:left"><strong>Oregon</strong> (Governor&#39;s Executive Order 25-09, bell-to-bell requirement with ODE guidance) and <strong>Hawaii</strong> (Hawaii BOE 2026 statewide cell phone policy effective SY 2026-2027).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Guidance Only</strong></td>
+<td style="text-align:center"><strong>1</strong> <em>(1 state)</em></td>
+<td style="text-align:left"><strong>Connecticut</strong> (2026 CSDE State Board of Education non-binding position statement and guidance encouraging local district restrictions).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Local Control</strong></td>
+<td style="text-align:center"><strong>3</strong> <em>(3 states)</em></td>
+<td style="text-align:left"><strong>Mississippi</strong>, <strong>Montana</strong>, and <strong>South Dakota</strong> (no statewide mandate enacted as of December 24, 2026; local school boards adopt policies locally).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Total Jurisdictions Tracked</strong></td>
+<td style="text-align:center"><strong>52</strong></td>
+<td style="text-align:left">All 50 U.S. states + Washington, D.C. + Puerto Rico. Machine-readable export: <a href="../templates/state-law-tracker.csv">templates/state-law-tracker.csv</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>According to NCSL, enacted school cellphone statutes generally combine one or more of three core elements: <strong>(1)</strong> requiring local boards to adopt written policies, <strong>(2)</strong> directing state education agencies to publish model policies or guidance, and <strong>(3)</strong> appropriating funds or grant programs for storage equipment (such as lockable pouches, lockers, or classroom caddies). Common statutory exceptions include IEP/special education accommodations, medical monitoring, campus emergencies, and language translation.</p>
+<p><strong>Enacted is not the same as effective.</strong> A year in parentheses after a bill or order is the year listed by the source for that measure, not the date schools must comply. For example, Pennsylvania&#39;s Act 117 and Massachusetts S.3315 were both signed in 2026, but their school requirements apply by or beginning with the 2027-2028 school year. Where a row does not state a compliance date, confirm it with your state education agency.</p>
+<h2 id="searchable-52-jurisdiction-tracker">Searchable 52-Jurisdiction Tracker<a class="heading-anchor" href="#searchable-52-jurisdiction-tracker" aria-label="Link to section: Searchable 52-Jurisdiction Tracker">#</a></h2>
+<p>Use the search box and category buttons below to filter by jurisdiction, bill number, or policy summary. Click any column header to sort. All 52 rows remain fully readable and printable even without JavaScript.</p>
+<div data-state-tracker="true">
+<div class="tracker-controls" role="region" aria-label="Filter state school phone-law tracker">
+  <div class="tracker-search-row">
+    <label class="tracker-search-label" for="state-tracker-search">Search jurisdiction, bill, or keyword:</label>
+    <input id="state-tracker-search" class="tracker-search-input" type="search" placeholder="e.g., Texas, bell to bell, funding, HB 1481, smartwatch..." data-tracker-search autocomplete="off">
+    <button type="button" class="tracker-reset-btn" data-tracker-reset>Reset</button>
+  </div>
+  <div class="tracker-pills" role="group" aria-label="Filter by policy category">
+    <button type="button" class="tracker-pill" data-tracker-category="all" aria-pressed="true">All (52)</button>
+    <button type="button" class="tracker-pill tracker-pill--sage" data-tracker-category="Enacted Legislation" aria-pressed="false">Enacted Legislation (46)</button>
+    <button type="button" class="tracker-pill tracker-pill--accent" data-tracker-category="Executive Order / State Board Policy" aria-pressed="false">Executive Order / State Board Policy (2)</button>
+    <button type="button" class="tracker-pill" data-tracker-category="Guidance Only" aria-pressed="false">Guidance Only (1)</button>
+    <button type="button" class="tracker-pill" data-tracker-category="Local Control" aria-pressed="false">Local Control (3)</button>
+  </div>
+  <p class="tracker-status" data-tracker-status aria-live="polite">Showing 52 of 52 jurisdictions (all categories).</p>
+</div>
+
+<div class="table-wrap" role="region" aria-label="Table: Searchable 52-Jurisdiction Tracker" tabindex="0">
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align:left">Jurisdiction</th>
+<th scope="col" style="text-align:left">Statute / Policy Mechanism</th>
+<th scope="col" style="text-align:left">Category</th>
+<th scope="col" style="text-align:left">Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Alabama</strong></td>
+<td style="text-align:left">HB 166 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Local boards of education must adopt a policy prohibiting students&#39; use and operation, or possession of a wireless communication device in any public elementary or secondary school building or grounds thereof during the instructional day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Alaska</strong></td>
+<td style="text-align:left">HB 57 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School districts must adopt a policy on students&#39; possession and use of non-school-issued wireless telecommunications devices during regular school hours, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Arizona</strong></td>
+<td style="text-align:left">HB 2484 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district governing boards and charter school governing bodies must adopt a policy limiting students&#39; use of wireless communication devices during the school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Arkansas</strong></td>
+<td style="text-align:left">HB 1015 (2013), SB 142 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Public school districts and open-enrollment public charter schools must adopt a policy restricting students&#39; possession and use of a personal electronic device during the school day and prohibiting students&#39; use of a personal electronic device during the school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>California</strong></td>
+<td style="text-align:left">AB 272 (2019), AB 3216 (2024), AB 962 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district governing bodies, county offices of education, and charter schools must adopt a policy limiting or prohibiting students&#39; use of smartphones while at a school site or while under the supervision and control of an employee, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Colorado</strong></td>
+<td style="text-align:left">HB 1135 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Local boards of education, district charter schools, institute charter schools, and School for the Deaf and the Blind must adopt a policy on students&#39; possession and use of communication devices during the school day, with specified exceptions. The department of education must make available a collection of resources and research that may assist in the development of policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Connecticut</strong></td>
+<td style="text-align:left">CSDE Position Statement (2026)</td>
+<td style="text-align:left">Guidance Only</td>
+<td style="text-align:left">Non-binding Guidance. State Board of Education issued a 2026 position statement and guidance on the &quot;Use of Personal and Purposeful Technology in Schools&quot; encouraging local districts to adopt personal electronic device restrictions; no statewide statutory mandate.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Delaware</strong></td>
+<td style="text-align:left">SB 326 (2024), SB 106 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement, Guidance, and Funding. School districts and charter schools must adopt a policy that limits students&#39; cellphone use during instructional time, with specified exceptions. The department of education must provide model language that may be used to support the development of policies. Local education agencies may apply for funding under the School Cell Phone Pilot Program to provide technology solutions for students in grades 6-12 that reduce cell phone distractions during learning hours.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>District of Columbia</strong></td>
+<td style="text-align:left">B 73 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Local educational agencies must adopt a policy prohibiting students&#39; possession of a personal wireless communication device on school premises at any time during the full school day; a policy may include exceptions. The state superintendent of education must develop and share a model policy.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Florida</strong></td>
+<td style="text-align:left">SB 184 (2004), HB 379 (2023), HB 1105 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. District school boards must adopt student code of conduct rules prohibiting elementary and middle school students&#39; use of a wireless communications device during the school day, and high school students&#39; use during instructional time, with specified exceptions. The department of education must provide a report that includes a model policy.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Georgia</strong></td>
+<td style="text-align:left">HB 340 (2025), HB 1009 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Local school systems and public schools must adopt a policy prohibiting bell-to-bell access to personal electronic devices by students in grades K-12, with specified exceptions. The department of education must provide guidance and technical support.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Hawaii</strong></td>
+<td style="text-align:left">Hawaii BOE Statewide Policy (2026)</td>
+<td style="text-align:left">Executive Order / State Board Policy</td>
+<td style="text-align:left">Statewide Board Policy. Hawaii Board of Education adopted a statewide policy restricting student cell phone use in public schools on February 12, 2026; Department of Education implementation guidelines take effect beginning SY 2026-2027.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Idaho</strong></td>
+<td style="text-align:left">SB 1032 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Local school boards and public charter schools must adopt a policy restricting students&#39; use of electronic communications devices so that use is as limited as possible in school buildings and on school grounds or premises during school hours and distractions in classroom settings are reduced during school hours; a policy may provide for exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Illinois</strong></td>
+<td style="text-align:left">SB 2427 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Local school boards and charter schools must adopt a policy that prohibits a student from using a wireless communication device during school time, with specified exceptions. The state board of education must post a template for a wireless communication device policy.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Indiana</strong></td>
+<td style="text-align:left">SB 185 (2024), SB 78 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School corporations and charter schools must adopt a policy prohibiting students&#39; use of wireless communication devices during the school day, with specified exceptions. The department of education must publish model policy language and implementation guidance.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Iowa</strong></td>
+<td style="text-align:left">HB 782 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School district boards of directors must adopt a policy restricting students&#39; use of personal electronic devices during classroom instructional time, with specified exceptions. The department of education must develop and distribute model policies, and the state board of education may adopt rules.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Kansas</strong></td>
+<td style="text-align:left">HB 2299 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards of education and accredited nonpublic elementary or secondary school governing authorities must adopt policies and procedures prohibiting students from using or accessing personal electronic communication devices during the school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Kentucky</strong></td>
+<td style="text-align:left">HB 266 (2000), HB 208 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards of education must adopt a policy prohibiting students&#39; use of personal telecommunications devices during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Louisiana</strong></td>
+<td style="text-align:left">SB 207 (2024)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Students may not possess electronic telecommunication devices throughout the instructional day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Maine</strong></td>
+<td style="text-align:left">HB 809 (2025), HB 1491 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement, Guidance, and Funding. School boards must adopt a policy prohibiting student use of personal electronic devices for the duration of the school day. The department of education, in coordination with stakeholders, must make available a model policy for school boards that includes exceptions. Funds have been allocated to support costs associated with prohibiting the use of personal electronic devices during the school day.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Maryland</strong></td>
+<td style="text-align:left">HB 525 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. County boards of education must develop and implement a policy to prohibit the use of electronic communication devices by students during the academic school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Massachusetts</strong></td>
+<td style="text-align:left">S.3315 (Signed Dec 17, 2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. An Act to Promote Student Learning and Mental Health establishes a statewide bell-to-bell cell phone ban in Massachusetts public schools starting SY 2027-2028, including lunch, recess, and between classes, with medical, IEP, and specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Michigan</strong></td>
+<td style="text-align:left">HB 4141 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards and public school academy boards of directors must adopt a policy prohibiting students from using a wireless communications device on school grounds during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Minnesota</strong></td>
+<td style="text-align:left">SB 3567 (2024)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School districts and charter schools must adopt a policy on students&#39; possession and use of cell phones in school. Minnesota principals&#39; associations must make best practices available to schools on a range of different strategies to minimize the impact of cell phones on student behavior, mental health, and academic attainment.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Mississippi</strong></td>
+<td style="text-align:left">Local District Control</td>
+<td style="text-align:left">Local Control</td>
+<td style="text-align:left">No Statewide Mandate. No statewide statutory ban enacted as of December 2026; local school boards set district policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Missouri</strong></td>
+<td style="text-align:left">SB 68 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School districts and charter school governing boards must adopt a policy prohibiting students from displaying or using an electronic personal communications device from the beginning of the school day until the end of the school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Montana</strong></td>
+<td style="text-align:left">Local District Control</td>
+<td style="text-align:left">Local Control</td>
+<td style="text-align:left">No Statewide Mandate. No statewide statutory ban enacted as of December 2026; local school boards set district policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Nebraska</strong></td>
+<td style="text-align:left">LB 140 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School boards must adopt a policy prohibiting students&#39; use of an electronic communication device while on school property or attending a school instructional function, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Nevada</strong></td>
+<td style="text-align:left">AB 138 (2003), SB 444 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards of trustees must adopt a policy limiting students&#39; use of an electronic communication device during instruction, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>New Hampshire</strong></td>
+<td style="text-align:left">HB 2 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School boards and charter school boards of trustees must adopt a policy prohibiting students&#39; use of a personal communication device from when the first bell rings to start instructional time until the dismissal bell rings to end the academic school day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>New Jersey</strong></td>
+<td style="text-align:left">SB 3695 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School boards of education must adopt a policy concerning students&#39; use of internet-enabled devices during regular school hours, on a school bus, or during school-sanctioned events when the student is under the direct supervision of a teaching staff member or employee of the board of education. The policy must be consistent with guidelines developed by the commissioner of education.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>New Mexico</strong></td>
+<td style="text-align:left">SB 11 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School districts and charter schools must adopt a policy on students&#39; use of wireless communication devices, with specified exceptions. The public education department must issue guidelines outlining the minimum requirements for a wireless communication device policy.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>New York</strong></td>
+<td style="text-align:left">SB 3003 (2025), SB 3006 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Funding. School districts, charter schools, and boards of cooperative educational services must adopt a policy prohibiting students&#39; use of internet-enabled devices during the school day anywhere on school grounds, with specified exceptions. Funds have been allocated to support the implementation of such policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>North Carolina</strong></td>
+<td style="text-align:left">HB 959 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Public school governing bodies must adopt a policy prohibiting students from using, displaying, or having a wireless communication device turned on during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>North Dakota</strong></td>
+<td style="text-align:left">HB 1160 (2025), SB 2354 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School districts and applicable governing bodies must adopt a policy prohibiting students&#39; access to a personal electronic communication device during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ohio</strong></td>
+<td style="text-align:left">HB 250 (2024), HB 96 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards of education must adopt a policy prohibiting students&#39; cellular telephone use during the instructional day, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Oklahoma</strong></td>
+<td style="text-align:left">SB 139 (2025), SB 1129 (2025), HB 1276 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Funding. School district boards of education must adopt a policy prohibiting students&#39; use of cell phones and personal electronic devices while on the campus of a public school district from bell to bell; a policy may provide for exceptions. School districts may apply for grants to purchase devices or equipment for storing cell phones during the school day.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Oregon</strong></td>
+<td style="text-align:left">Executive Order 25-09 (2025)</td>
+<td style="text-align:left">Executive Order / State Board Policy</td>
+<td style="text-align:left">Executive Order (Requirement and Guidance). Governor&#39;s Executive Order 25-09 requires Oregon public school districts to adopt bell-to-bell personal electronic device policies, supported by Oregon Department of Education implementation guidance and standard exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pennsylvania</strong></td>
+<td style="text-align:left">SB 700 (2024), SB 1014 (2026, Act 117 of 2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Funding. Governing bodies of school entities must adopt a policy that prohibits the use of a mobile device during the school day while on school property, with specified exceptions. SB 1014 was approved October 26, 2026 as Act 117 of 2026, which added the School Code&#39;s bell-to-bell mobile device policy (24 P.S. section 13-1314-A) and requires adoption no later than the start of the 2027-2028 school year. Local education agencies may apply for state-allocated funding for school mental health and safety and security programs, including the purchase of cell phone lockable bags.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Puerto Rico</strong></td>
+<td style="text-align:left">HB 808 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Students may not use personal electronic devices during the school day through grade 8, with specified exceptions. The department of education is responsible for adopting rules regarding the implementation of this requirement.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rhode Island</strong></td>
+<td style="text-align:left">HB 5598 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Public schools must adopt a policy prohibiting students&#39; physical access to a personal electronic device as defined by the department of education, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>South Carolina</strong></td>
+<td style="text-align:left">HB 5100 (2024), HB 4025 (2025), HB 5126 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School districts must adopt a policy prohibiting students&#39; access to personal electronic communication devices during the school day, as prescribed by the state board of education, as a condition for receiving state aid.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>South Dakota</strong></td>
+<td style="text-align:left">Local District Control</td>
+<td style="text-align:left">Local Control</td>
+<td style="text-align:left">No Statewide Mandate. No statewide statutory ban enacted as of December 2026; local school boards set district policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Tennessee</strong></td>
+<td style="text-align:left">HB 932 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. Local boards of education and public charter school governing bodies must adopt a policy prohibiting students&#39; use of a wireless communication device during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Texas</strong></td>
+<td style="text-align:left">SB 1 (1995), HB 1481 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School district boards of trustees and governing bodies of open-enrollment charter schools must adopt a policy prohibiting students&#39; use of a personal communication device while on school property during the school day, with specified exceptions. The state education agency must develop and publish model language.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Utah</strong></td>
+<td style="text-align:left">SB 178 (2025), SB 69 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. Local educational agencies must adopt a policy prohibiting students&#39; use of a cellphone, smart watch, or emerging technology at a school during school hours, with specified exceptions. The state board may create one or more model policies.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Vermont</strong></td>
+<td style="text-align:left">HB 480 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement and Guidance. School boards and approved independent schools must adopt a policy prohibiting students&#39; use of cell phones and non-school-issued personal electronic devices at school from arrival to dismissal, with specified exceptions. The policy must be at least as stringent as the model policy developed by the secretary of education and stakeholders.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Virginia</strong></td>
+<td style="text-align:left">HB 1961 (2025), SB 108 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School boards must adopt a policy restricting student cell phone and smart device possession and prohibiting student cell phone and smart device use on school property from bell to bell, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Washington</strong></td>
+<td style="text-align:left">HB 1841 (1997), SB 5346 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Guidance (Permissive Statute). School district boards of directors may adopt policies and procedures that limit the possession and use of specified paging telecommunication devices and mobile devices by students. School district boards of directors are encouraged to review recommendations provided by the office of the superintendent of public instruction when considering the adoption of such policies and procedures.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>West Virginia</strong></td>
+<td style="text-align:left">HB 2003 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. County boards of education must adopt a policy prohibiting students&#39; access to personal electronic devices for use in a classroom setting during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Wisconsin</strong></td>
+<td style="text-align:left">AB 2 (2025)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School boards must adopt a policy prohibiting students&#39; use of a wireless communication device during instructional time, with specified exceptions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Wyoming</strong></td>
+<td style="text-align:left">SB 35 (2026)</td>
+<td style="text-align:left">Enacted Legislation</td>
+<td style="text-align:left">Requirement. School district boards of trustees must adopt policies governing student possession and use of cellular telephones and smart devices in schools.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="tracker-empty" data-tracker-empty hidden>No jurisdictions match your current search and category filter. Select <strong>Reset</strong> to view all 52 jurisdictions.</p>
+</div>
+
+<h2 id="how-to-submit-a-state-law-tracker-update-pull-request">How to Submit a State Law Tracker Update (Pull Request)<a class="heading-anchor" href="#how-to-submit-a-state-law-tracker-update-pull-request" aria-label="Link to section: How to Submit a State Law Tracker Update (Pull Request)">#</a></h2>
+<p>State legislatures regularly amend school phone statutes, add storage grant programs, or transition from local control to statewide mandates. To keep this open-source tracker accurate:</p>
+<ol>
+<li><strong>Verify at an official primary source:</strong> Confirm signed bill numbers, enactment dates, effective school years, and scope directly from the official state legislature website, governor&#39;s press release, state department of education page, or the NCSL tracker.</li>
+<li><strong>Update both matching files:</strong> Edit both <a href="state-law-tracker.html">docs/state-law-tracker.md</a> and <a href="../templates/state-law-tracker.csv">templates/state-law-tracker.csv</a> (keeping the exact 52-jurisdiction count and alphabetical order), and add any new primary source URL to <a href="sources.html">docs/sources.md</a>.</li>
+<li><strong>Update the national summary counts:</strong> Recalculate the summary table above and the filter button counts if a jurisdiction moves between categories.</li>
+<li><strong>Rebuild and verify:</strong> Run <code>node tools/build-site.mjs</code>, <code>node tools/render-printables.mjs</code>, and <code>node tools/check-site.mjs</code> and confirm <code>ALL CHECKS PASSED.</code> before opening your pull request. See <a href="../CONTRIBUTING.html">CONTRIBUTING.md</a>.</li>
+</ol>
+<h2 id="related-kit-resources">Related Kit Resources<a class="heading-anchor" href="#related-kit-resources" aria-label="Link to section: Related Kit Resources">#</a></h2>
+<ul>
+<li><a href="../templates/state-law-tracker.csv">State Law Tracker Dataset (CSV)</a></li>
+<li><a href="policy-options-and-templates.html">Policy Options &amp; Templates</a></li>
+<li><a href="medical-iep-exception-workflows.html">Medical &amp; IEP Exception Workflows</a></li>
+<li><a href="sources.html">Verified Legislative &amp; State Sources</a></li>
+<li><a href="https://showmerob.com/research/" rel="noopener">50-State K-12 Research Dashboard<span class="external-indicator" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens external site)</span></a> (Personal devices topic, monthly archive snapshots)</li>
+</ul>
+
+        </div>
+        <nav class="pager" aria-label="Page pagination">
+<a class="pager-link pager-link--prev" href="index.html"><span class="pager-dir">Previous</span><span class="pager-title">Documentation hub</span></a>
+<a class="pager-link pager-link--next" href="policy-options-and-templates.html"><span class="pager-dir">Next</span><span class="pager-title">Policy options and templates</span></a>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Content: CC BY 4.0. Code: MIT.</p>
+      <div class="footer-links">
+        <a href="../LICENSE">Code License (MIT)</a>
+        <a href="../LICENSE-CONTENT.html">Content License (CC BY 4.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js" defer></script>
+  
+</body>
+</html>

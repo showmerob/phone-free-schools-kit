@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy Model &amp; Storage Decision Matrix | Phone-Free Schools Implementation Kit</title>
+  <style>
+    :root { --accent: #334155; --stripe: #B8432E; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: letter portrait; margin: 0.35in; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.28;
+      color: #1E293B;
+      background: #E8E2D8;
+    }
+    @media screen {
+      body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 20px 14px; }
+      .page { width: 8.5in; min-height: 11in; background: #FFFFFF; padding: 0.35in; display: flex; flex-direction: column; box-shadow: 0 12px 32px rgba(30, 41, 59, 0.16); border-radius: 6px; }
+    }
+    @media screen and (max-width: 860px) {
+      body { padding: 10px 8px; }
+      .page { width: 100%; min-width: 0; min-height: 0; padding: 12px 10px; }
+      .page .card-header, .page .card-footer { flex-direction: column; align-items: flex-start; }
+      .page .tagline-box { width: 100%; }
+      .page .grid-2, .page .grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .page .step-flow { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      .page .table-scroll { overflow-x: auto; }
+      .page .table-scroll table.mini { min-width: 520px; }
+      .page { overflow-wrap: anywhere; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page { width: 100%; min-height: 10.25in; padding: 0; display: flex; flex-direction: column; }
+      .skip-link { display: none !important; }
+    }
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 12px;
+      z-index: 100;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 9pt;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid #B8432E; outline-offset: 2px; border-radius: 3px; }
+    main#main-content:focus { outline: none; }
+    .card-header {
+      background: var(--accent, #1E293B);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #FAF8F5;
+      color: var(--accent, #1E293B);
+      font-size: 7.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 15.5pt; font-weight: 800; line-height: 1.12; color: #FFFFFF; }
+    .meta { font-size: 8pt; color: #FFFFFF; margin-top: 3px; }
+    .tagline-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1.5px solid rgba(255,255,255,0.38);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 2.55in;
+      flex-shrink: 0;
+      font-size: 8.2pt;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+    .stripe { height: 5px; background: var(--stripe, #B8432E); margin-bottom: 9px; border-radius: 0 0 4px 4px; }
+    main { flex: 1; display: flex; flex-direction: column; gap: 7.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .panel {
+      border: 1.3px solid #D6CFC4;
+      border-top: 3.5px solid var(--panel-accent, var(--accent, #1E293B));
+      border-radius: 7px;
+      padding: 7.5px 9.5px;
+      background: #FFFFFF;
+    }
+    .panel--sand { background: #FAF8F5; border-color: #D6CFC4; --panel-accent: #1E293B; }
+    .panel--sage { background: #EFF7F4; border-color: #B8D9CE; --panel-accent: #2E6F5E; }
+    .panel--terracotta { background: #FDF3F0; border-color: #ECC1B7; --panel-accent: #B8432E; }
+    .panel-head {
+      font-size: 8.7pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--panel-accent, var(--accent, #1E293B));
+      margin-bottom: 4.5px;
+    }
+    .panel--sage .panel-head { color: #235649; }
+    .panel--terracotta .panel-head { color: #963422; }
+    ul.list, ol.list { padding-left: 15px; display: flex; flex-direction: column; gap: 3px; font-size: 8.4pt; }
+    p.body-sm { font-size: 8.4pt; margin-bottom: 4px; }
+    p.body-sm:last-child { margin-bottom: 0; }
+    table.mini { width: 100%; border-collapse: collapse; font-size: 8.1pt; }
+    table.mini th, table.mini td { border: 1px solid #D6CFC4; padding: 3.2px 5px; text-align: left; vertical-align: top; }
+    table.mini th { background: #F3EFE9; font-weight: 700; color: #1E293B; }
+    .lvl-tag { display: inline-block; font-weight: 800; padding: 1px 5px; border-radius: 4px; font-size: 7.6pt; }
+    .lvl-1 { background: #EFF7F4; color: #235649; border: 1px solid #2E6F5E; }
+    .lvl-2 { background: #F1F4F8; color: #1E293B; border: 1px solid #334155; }
+    .lvl-3 { background: #FDF3F0; color: #963422; border: 1px solid #B8432E; }
+    .lvl-4 { background: #B8432E; color: #FFFFFF; }
+    .step-flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .step-box { background: #FAF8F5; border: 1.2px solid #D6CFC4; border-top: 3px solid #2E6F5E; border-radius: 6px; padding: 5.5px 6px; font-size: 7.8pt; }
+    .step-num { display: inline-block; background: #1E293B; color: #FFFFFF; font-weight: 800; font-size: 7.2pt; padding: 1px 5px; border-radius: 999px; margin-bottom: 3px; }
+    .step-title { font-weight: 800; color: #1E293B; margin-bottom: 2px; font-size: 8pt; }
+    .strip {
+      border-radius: 7px;
+      padding: 6.5px 9.5px;
+      border: 1.3px solid #D6CFC4;
+      background: #FAF8F5;
+      font-size: 8.2pt;
+      line-height: 1.35;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1.3px solid #D6CFC4;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 7.4pt;
+      color: #4B5563;
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">Board &amp; Leadership Study Session Matrix</span>
+        <h1>Bell-to-Bell vs. Grade-Banded Policy &amp; Storage Matrix</h1>
+        <div class="meta">[District name] | Verify state statute first (docs/state-law-tracker.html) | Strictly Vendor-Neutral</div>
+      </div>
+      <div class="tagline-box"><strong>National Context (Dec 2026):</strong> 44 states + D.C. + PR have enacted phone laws; 77% of U.S. adults back in-class bans and 48% vs. 43% back all-day bans (Pew, July 2026).</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <section class="panel">
+        <h2 class="panel-head">1. Policy Model Comparison (Covering Phones, Smartwatches, Earbuds &amp; Personal Tablets)</h2>
+        <div class="table-scroll" role="region" aria-label="Table: Policy Model Comparison" tabindex="0">
+        <table class="mini">
+          <thead>
+            <tr><th scope="col" style="width:17%">Factor</th><th scope="col" style="width:28%">Bell-to-Bell ("Away for the Day")</th><th scope="col" style="width:27%">Instructional-Time-Only</th><th scope="col" style="width:28%">Grade-Banded (K-5 / 6-8 / 9-12)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core Rule</strong></td><td>Off and stored from arrival bell to dismissal bell (including hallways, lunch, recess).</td><td>Off and away during class periods; permitted during passing periods and lunch.</td><td>K-5 and 6-8 follow Bell-to-Bell; 9-12 follows Bell-to-Bell or Instructional-Time (where state law allows).</td></tr>
+            <tr><td><strong>Staff Consistency</strong></td><td><strong>Highest:</strong> One clear schoolwide rule with zero start/end-of-class debate.</td><td><strong>Lower:</strong> Teachers re-collect or re-prompt phones 6 to 8 times per day.</td><td><strong>High per building:</strong> Clear campus norms tailored to student maturity.</td></tr>
+            <tr><td><strong>Social Climate</strong></td><td>Eliminates lunch drama, hallway filming, and class-transition "notification bleed."</td><td>Protects direct instruction if enforced, but lunch/hall conflicts spill into class.</td><td>Full protection for K-8 while phasing structured autonomy for 9-12.</td></tr>
+            <tr><td><strong>Family Buy-In</strong></td><td>Needs strong 90-day rollout explaining office messaging and lockdown alerts.</td><td>Easier initial adoption at high schools; higher day-to-day teacher fatigue.</td><td>Often easiest governance compromise in flexible-statute or local-control states.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="panel panel--sand">
+        <h2 class="panel-head">2. Vendor-Neutral Storage Options Comparison (Evaluate Locally Without Brand Endorsement)</h2>
+        <div class="table-scroll" role="region" aria-label="Table: Vendor-Neutral Storage Options Comparison" tabindex="0">
+        <table class="mini">
+          <thead>
+            <tr><th scope="col" style="width:18%">Storage Option</th><th scope="col" style="width:28%">Strengths</th><th scope="col" style="width:28%">Risks &amp; Tradeoffs</th><th scope="col" style="width:26%">Primary Cost Drivers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Lockable Pouches</strong></td><td>Student keeps possession (low district liability); strong bell-to-bell visual cue without lockers.</td><td>Attrition/tampering; exit bottlenecks if too few unlock bases; needs portable medical/emergency unlockers.</td><td>Per-student pouches, 10% to 20% annual replacement, exit unlocking stations.</td></tr>
+            <tr><td><strong>Classroom Caddies / Bins</strong></td><td>Low upfront cost; instant teacher visual check per period; keeps devices inside classroom.</td><td>Mostly Instructional-Time-Only; start/end-of-period crowding; potential grab/mix-up; teacher custody load.</td><td>Low one-time pocket/bin purchase per classroom + numbering labels.</td></tr>
+            <tr><td><strong>Student Lockers</strong></td><td>Zero new equipment cost where functional lockers exist; clean bell-to-bell; zero teacher liability.</td><td>Many campuses lack lockers or working locks; hallway locker checks between classes need clear norms.</td><td>Minimal lock maintenance (prohibitive only if buying new lockers).</td></tr>
+            <tr><td><strong>Backpack / Off-and-Away</strong></td><td>Zero hardware cost; zero arrival/dismissal queues; zero district custody unless collected.</td><td>Highest hidden-use temptation; fails quickly unless 100% of adults enforce consistently.</td><td>Zero hardware cost; invest in PD, signage, and main-office locked cabinet.</td></tr>
+            <tr><td><strong>Check-In Stations / Lockboxes</strong></td><td>Complete removal from classrooms and restrooms; strong for small schools or Level 4 plans.</td><td>High arrival/dismissal staffing; higher custody/damage liability; slow queues above ~500 students.</td><td>Lockable cabinets/mini-lockers, ID tags, and daily arrival/dismissal staff time.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="panel panel--sage">
+          <h2 class="panel-head">3. Non-Negotiable Policy Guardrails</h2>
+          <ul class="list">
+            <li><strong>Close loopholes early:</strong> Define phones, smartwatches, wireless earbuds, and personal tablets explicitly; confirm working classroom wall clocks.</li>
+            <li><strong>Protect civil rights:</strong> Explicitly exempt IDEA (<code>34 CFR 300.5</code>), Section 504 (<code>34 CFR 104.33</code>), ADA Title II (<code>28 CFR Part 35</code>), IHPs, and EL translation.</li>
+            <li><strong>Avoid exclusionary first responses:</strong> Pair board policy with a restorative response ladder and semester equity reviews.</li>
+          </ul>
+        </section>
+
+        <section class="panel panel--terracotta">
+          <h2 class="panel-head">4. Four Decisions for the Board Study Session</h2>
+          <ol class="list">
+            <li>Does our state statute require Bell-to-Bell or allow Grade-Banded flexibility? (Check state grant funding too.)</li>
+            <li>Which storage method matches each campus's lockers, layout, staffing, and budget?</li>
+            <li>What exact rule governs smartwatches, wireless earbuds, school buses, and after-school dismissal?</li>
+            <li>Are we committed to a 90-day family rollout and 30-day post-launch equity review?</li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <footer class="card-footer">
+      <span>Phone-Free Schools Implementation Kit | docs/policy-options-and-templates.html</span>
+      <span>CC BY 4.0 | Strictly vendor-neutral &amp; district-neutral</span>
+    </footer>
+  </div>
+</body>
+</html>
