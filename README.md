@@ -1,5 +1,7 @@
 # Phone-Free Schools Implementation Kit
 
+This kit compiles existing research and practitioner guidance into repeatable school processes.
+
 An open-source, district-neutral, and vendor-neutral K-12 implementation toolkit for planning, adopting, and sustaining phone-free school policies. It combines **board policy and administrative regulation templates**, **legally grounded medical, IEP, and Section 504 exception workflows**, **calm and restorative staff enforcement scripts**, **family communication timelines and FAQs**, a **searchable 50-state (+ Washington, D.C. and Puerto Rico) school phone-law tracker**, and **print-ready one-pagers and worksheets**.
 
 The routines and processes in this kit are a practical compilation of existing peer-reviewed research, national health advisories, and K-12 practitioner guidance, translated into repeatable school workflows. They are not drawn from a single study and are not a proprietary clinical program. The research behind the behavior routines is summarized in the [Staff Enforcement Guide](docs/staff-enforcement-guide.md), [Policy Options](docs/policy-options-and-templates.md), and [Family Communication Plan](docs/family-communication-and-faq.md), with every citation listed in [Sources and Attribution](docs/sources.md).
