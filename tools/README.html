@@ -19,6 +19,7 @@
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
         <a class="header-link" href="../index.html">Home</a>
+        <a class="header-link header-link-primary" href="../start-here.html">Start here</a>
         <a class="header-link" href="../docs/policy-options-and-templates.html">Policy</a>
         <a class="header-link" href="../docs/medical-iep-exception-workflows.html">Exceptions</a>
         <a class="header-link" href="../docs/staff-enforcement-guide.html">Staff Guide</a>
@@ -38,6 +39,8 @@
 <p class="nav-group-title">Start here</p>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
+<li><a class="nav-link" href="../docs/sample-family-launch-letter.html">Completed sample letter</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
@@ -88,6 +91,8 @@
 <p class="nav-group-title">Start here</p>
 <ul class="nav-list">
 <li><a class="nav-link" href="../index.html">Home</a></li>
+<li><a class="nav-link" href="../start-here.html">Start here in 15 minutes</a></li>
+<li><a class="nav-link" href="../docs/sample-family-launch-letter.html">Completed sample letter</a></li>
 <li><a class="nav-link" href="../README.html">About this kit</a></li>
 <li><a class="nav-link" href="../docs/index.html">Documentation hub</a></li>
 <li><a class="nav-link" href="../CUSTOMIZE.html">Customize this kit</a></li>
@@ -142,18 +147,21 @@
         </div>
         
         
+        
         <div class="doc-content">
 <p>These scripts generate the static HTML site and the print-ready one-pagers from Markdown sources.</p>
 <h2 id="commands">Commands<a class="heading-anchor" href="#commands" aria-label="Link to section: Commands">#</a></h2>
 <p>Run from the repository root:</p>
 <pre><code class="language-bash">cd tools &amp;&amp; npm install &amp;&amp; cd ..
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs
 </code></pre>
 <h2 id="scripts">Scripts<a class="heading-anchor" href="#scripts" aria-label="Link to section: Scripts">#</a></h2>
 <ul>
-<li><code>tools/build-site.mjs</code>: Builds the four print-ready HTML one-pagers in <code>printables/</code> and converts every Markdown file into a sibling HTML page with navigation, breadcrumbs, callouts, accessible tables, and Mermaid diagrams.</li>
+<li><code>tools/build_downloads.py</code>: Generates editable Word (<code>.docx</code>) files, clean PDFs, formatted Excel (<code>.xlsx</code>) workbooks from <code>templates/*.csv</code>, the Starter Word Kit ZIP, and the AI Prompt Bundle ZIP in <code>downloads/</code>.</li>
+<li><code>tools/build-site.mjs</code>: Builds the five print-ready HTML one-pagers in <code>printables/</code> and converts every Markdown file into a sibling HTML page with navigation, breadcrumbs, editable download action bars, copy buttons, callouts, accessible tables, and Mermaid diagrams.</li>
 <li><code>tools/render-printables.mjs</code>: Uses headless Microsoft Edge to export US Letter PDFs and PNG previews for every file in <code>printables/*.html</code>.</li>
 <li><code>tools/check-site.mjs</code>: Verifies Markdown-to-HTML parity, 52-jurisdiction state tracker coverage, printable PDF and PNG outputs, relative links, navigation and breadcrumbs, Mermaid diagrams, and content hygiene rules.</li>
 </ul>

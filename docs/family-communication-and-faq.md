@@ -42,9 +42,9 @@ flowchart LR
 | **3. Family FAQ & Emergency Contact Audit** | **Day -30** | Distribute the one-page [Family FAQ PDF](../printables/family-one-pager-faq.pdf) (refrigerator-ready) and prompt every household to verify cell numbers and email addresses in `[Emergency notification system]` plus confirm the building `[Main office phone]`. | Principals, Office Managers, Communications Lead |
 | **4. Back-to-School Reminder & Orientation** | **Day -14** | Send Reminder Letter #2 explaining the exact campus `[Storage method]`, smartwatch/earbud rules, and dismissal boundary. Demo the routine briefly at back-to-school night or orientation. | Principals, Grade-Level Teams |
 | **5. First-Week Encouragement Check-In** | **Week 1 (Day +5)** | Send First-Week Encouragement Note #3 thanking families, sharing early positive observations (calmer lunches, focused classrooms), reminding parents how fast office messages work, and inviting questions. | Principals, Communications Lead |
-| **6. 30-Day Post-Launch Survey & Adjustment** | **Day +30** | Run a short 5-minute multilingual survey for families, staff, and students. Pair results with anonymized enforcement logs ([templates/enforcement-log-template.csv](../templates/enforcement-log-template.csv)) to refine bottlenecks (for example, dismissal lines or main-office phone coverage). | Superintendent, Principals, Data/Comms Team |
+| **6. 30-Day Post-Launch Survey & Adjustment** | **Day +30** | Run a short 5-minute multilingual survey for families, staff, and students. Pair results with anonymized enforcement logs ([Excel (.xlsx)](../downloads/excel/enforcement-log-template.xlsx) \| [CSV](../templates/enforcement-log-template.csv)) to refine bottlenecks (for example, dismissal lines or main-office phone coverage). | Superintendent, Principals, Data/Comms Team |
 
-Track every milestone in [templates/rollout-90-day-checklist.csv](../templates/rollout-90-day-checklist.csv).
+Track every milestone in the 90-day rollout checklist: [Download Excel (.xlsx)](../downloads/excel/rollout-90-day-checklist.xlsx) | [Download CSV](../templates/rollout-90-day-checklist.csv).
 
 ## 2. Plain-Language Family FAQ
 
@@ -158,8 +158,9 @@ Phone-free policies create unnecessary friction when families who speak language
 
 ## Related Kit Resources
 
+- [Completed Sample Family Launch Letters (Oak Ridge Public Schools)](sample-family-launch-letter.md)
 - [Family One-Pager FAQ & Emergency Communication Sheet (Printable PDF)](../printables/family-one-pager-faq.pdf)
 - [Family Launch Letters & Handout Text (Editable Template)](../templates/family-launch-letters.md)
-- [90-Day Rollout Checklist (CSV)](../templates/rollout-90-day-checklist.csv)
+- [90-Day Rollout Checklist: Download Excel (.xlsx)](../downloads/excel/rollout-90-day-checklist.xlsx) | [CSV](../templates/rollout-90-day-checklist.csv)
 - [Medical & IEP Exception Workflows](medical-iep-exception-workflows.md)
 - [Staff Enforcement Guide](staff-enforcement-guide.md)

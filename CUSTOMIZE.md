@@ -6,7 +6,7 @@ This guide helps your district adapt the **Phone-Free Schools Implementation Kit
 
 Before drafting policy language:
 
-1. Check your jurisdiction in [docs/state-law-tracker.md](docs/state-law-tracker.md) (or filter [templates/state-law-tracker.csv](templates/state-law-tracker.csv)).
+1. Check your jurisdiction in [docs/state-law-tracker.md](docs/state-law-tracker.md) (or filter the spreadsheet in [Excel (.xlsx)](downloads/excel/state-law-tracker.xlsx) | [CSV](templates/state-law-tracker.csv)).
 2. Verify current bill text, effective dates, required exceptions, storage funding programs, and state department of education model policies directly with your state education agency and district legal counsel.
 3. Review collective bargaining agreements, student code of conduct definitions, and existing assistive technology or health-services procedures so the new policy fits cleanly without creating conflicts.
 
@@ -46,17 +46,18 @@ Do not wait until the first week of school to process medical and disability acc
 
 ## Step 5: Execute the 90-Day Family and Staff Rollout
 
-1. Open [templates/rollout-90-day-checklist.csv](templates/rollout-90-day-checklist.csv) and assign an owner role and target date to every milestone.
-2. Customize the three family letters in [templates/family-launch-letters.md](templates/family-launch-letters.md) and translate them into your district's top home languages before distribution.
+1. Open the 90-day rollout checklist ([Download Excel (.xlsx)](downloads/excel/rollout-90-day-checklist.xlsx) | [Download CSV](templates/rollout-90-day-checklist.csv)) and assign an owner role and target date to every milestone.
+2. Customize the three family letters in [templates/family-launch-letters.md](templates/family-launch-letters.md) ([Word (.docx)](downloads/word/family-launch-letters.docx)) and translate them into your district's top home languages before distribution. See the fictional [Oak Ridge Public Schools Completed Sample](docs/sample-family-launch-letter.md) for a finished reference.
 3. Print [printables/family-one-pager-faq.pdf](printables/family-one-pager-faq.pdf) for registration nights and orientation folders, and place [printables/staff-quick-reference-card.pdf](printables/staff-quick-reference-card.pdf) in every classroom and substitute folder.
-4. Track building consistency and discipline equity using [templates/enforcement-log-template.csv](templates/enforcement-log-template.csv) and run a 30-day post-launch check-in.
+4. Track building consistency and discipline equity using the enforcement log ([Download Excel (.xlsx)](downloads/excel/enforcement-log-template.xlsx) | [Download CSV](templates/enforcement-log-template.csv)) and run a 30-day post-launch check-in.
 
-## Step 6: Rebuild the Static Site and Printables (Optional)
+## Advanced: For Technical Teams and GitHub Users (Optional)
 
-If you edit Markdown files or printable layouts and host an internal copy of this kit, rebuild all HTML pages and printables from the repository root:
+You do not need GitHub or build tools to edit and share the Word, PDF, and Excel downloads. If your technical team edits Markdown files or printable layouts to host an internal copy of this kit, rebuild all downloads, HTML pages, and printables from the repository root:
 
 ```bash
 cd tools && npm install && cd ..
+uv run --with python-docx --with openpyxl python3 tools/build_downloads.py
 node tools/build-site.mjs
 node tools/render-printables.mjs
 node tools/check-site.mjs

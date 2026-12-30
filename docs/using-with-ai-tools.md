@@ -41,6 +41,50 @@ Follow these non-negotiable guardrails before opening any AI workspace:
 >
 > AI assistants can misquote state bill numbers, invent statutory effective dates, omit federally protected IDEA or Section 504 exceptions, introduce punitive enforcement language, or distort terminology during translation. Every board presentation, policy adaptation, Family FAQ, translated letter, PD scenario, or survey produced with an AI assistant must be checked line by line by district staff against this kit and primary state sources, and reviewed by legal counsel (for policies and exception rules) and fluent human reviewers (for translated family letters) before distribution.
 
+## Quick-Start Prompt Pack (5 Minutes)
+
+Prefer not to use AI? Every template is ready to edit directly in Microsoft Word or Google Docs at [Start Here in 15 Minutes](../start-here.md).
+
+If you are using a district-approved AI workspace, you do not need to read this entire guide first:
+
+1. **Download the one-click bundle:** [Download AI Prompt Bundle (.zip)](../downloads/phone-free-schools-kit-ai-prompt-bundle.zip) (contains the core clean Markdown templates, the 52-jurisdiction state tracker, the 90-day checklist, and `README-AI-PROMPTS.txt`).
+2. **Upload only the clean kit files** for your task into your district-approved AI assistant (never upload student names, IEPs, 504 plans, medical records, IHPs, or discipline logs).
+3. **Copy and paste one prompt below**, fill in the `[Your ...]` blanks with public district facts only, and review every line before sharing.
+
+### Quick Prompt A: Adapt the Board Policy to Your State (2 Minutes)
+
+```text
+Use only the uploaded Phone-Free Schools Implementation Kit files (board-policy-template.md, policy-options-and-templates.md, medical-iep-exception-workflows.md, and state-law-tracker.md). Do not invent statutory citations or commercial vendor names.
+
+Adapt board-policy-template.md for a K-12 public school district in [Your state name] serving grades [Your grade bands, e.g., K-5, 6-8, 9-12] using the [Your policy model, e.g., Bell-to-Bell] model and [Your campus storage method, e.g., student lockers or backpacks]. Preserve all IDEA, Section 504, ADA Title II, and restorative enforcement protections, keep unconfirmed details as [Your ...] blanks, and end with a short checklist of items for district legal counsel to verify.
+```
+
+### Quick Prompt B: Localize the 60-Day Family Letter & FAQ (2 Minutes)
+
+```text
+Use only the uploaded Phone-Free Schools Implementation Kit files (family-launch-letters.md and family-communication-and-faq.md).
+
+Localize the 60-day Family Announcement Letter and 6 core Family FAQ answers for [Your district name] starting [Effective date], using [Your policy model], [Your campus storage method], and [Your emergency notification system]. Write in warm, plain language (Grade 6 to 8 reading level) ready for human translation, and keep unconfirmed phone numbers or web addresses as [Your ...] blanks.
+```
+
+### Quick Prompt C: Draft a 10-Minute Board Study-Session Briefing
+
+```text
+Use only the uploaded Phone-Free Schools Implementation Kit files (policy-options-and-templates.md and state-law-tracker.md).
+
+Draft a concise 6-slide school board briefing comparing Bell-to-Bell, Instructional-Time-Only, and Grade-Banded models for [Your district name] in [Your state name]. Include a vendor-neutral comparison of two storage options ([Option 1] vs. [Option 2]), one slide on medical and IEP safeguards, and 4 decision questions for the board.
+```
+
+### Quick Prompt D: Create 15-Minute Staff PD Role-Play Scenarios
+
+```text
+Use only the uploaded Phone-Free Schools Implementation Kit files (staff-enforcement-guide.md and medical-iep-exception-workflows.md). Never use real student or staff names.
+
+Write 4 short staff training role-play scenarios for [Your school level, e.g., middle and high school] teachers and substitutes covering a first reminder, a second reminder, a calm refusal handoff without physical contact, and honoring a discreet Authorized Device Pass. Include the exact neutral scripts from staff-enforcement-guide.md and 2 debrief questions per scenario.
+```
+
+*Need detailed platform setup steps or 7 specialized prompts? Keep reading below.*
+
 ## Which Files to Load
 
 Load only the kit files needed for your specific task. Smaller, focused file sets produce cleaner, more verifiable drafts.
@@ -49,11 +93,11 @@ Load only the kit files needed for your specific task. Smaller, focused file set
 | :--- | :--- |
 | [docs/policy-options-and-templates.md](policy-options-and-templates.md) | When comparing Bell-to-Bell, Instructional-Time-Only, and Grade-Banded models, reviewing storage tradeoffs, or drafting Board Policy and Administrative Regulation language. |
 | [templates/board-policy-template.md](../templates/board-policy-template.md) | When localizing the standalone board policy draft to your state statute and grade-band structure. |
-| [docs/state-law-tracker.md](state-law-tracker.md) or [templates/state-law-tracker.csv](../templates/state-law-tracker.csv) | When grounding a draft in your state's verified December 2026 bill summary (always confirm current bill text at your state DOE website too). |
+| [docs/state-law-tracker.md](state-law-tracker.md), [Excel (.xlsx)](../downloads/excel/state-law-tracker.xlsx), or [CSV](../templates/state-law-tracker.csv) | When grounding a draft in your state's verified December 2026 bill summary (always confirm current bill text at your state DOE website too). |
 | [docs/medical-iep-exception-workflows.md](medical-iep-exception-workflows.md) | When verifying that policy summaries, board decks, and staff training preserve IDEA (`34 CFR 300.5`), Section 504 (`34 CFR 104.33`), and ADA Title II (`28 CFR Part 35`) protections. |
 | [docs/staff-enforcement-guide.md](staff-enforcement-guide.md) | When building staff PD workshops, role-play scenarios, substitute briefings, or restorative response guidance. |
 | [docs/family-communication-and-faq.md](family-communication-and-faq.md) and [templates/family-launch-letters.md](../templates/family-launch-letters.md) | When localizing the Family FAQ, adapting launch letters, or preparing plain-language drafts for human translation. |
-| [templates/rollout-90-day-checklist.csv](../templates/rollout-90-day-checklist.csv) | When turning the generic 90-day rollout checklist into a calendar tied to your district's board meeting dates and first day of school. |
+| [templates/rollout-90-day-checklist.csv](../templates/rollout-90-day-checklist.csv) ([Excel (.xlsx)](../downloads/excel/rollout-90-day-checklist.xlsx)) | When turning the generic 90-day rollout checklist into a calendar tied to your district's board meeting dates and first day of school. |
 
 ### Ways to Give Kit Files to an Assistant
 
@@ -236,6 +280,8 @@ Task:
 
 ## Related Kit Resources
 
+- [Start Here in 15 Minutes (No-AI & No-GitHub Path)](../start-here.md)
+- [Download AI Prompt Bundle (.zip)](../downloads/phone-free-schools-kit-ai-prompt-bundle.zip)
 - [Documentation Hub](index.md)
 - [Policy Options & Templates](policy-options-and-templates.md)
 - [Medical & IEP Exception Workflows](medical-iep-exception-workflows.md)

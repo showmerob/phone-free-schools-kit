@@ -76,7 +76,7 @@ Design your consequence ladder to **change habits**, not push students out of in
 
 Even neutral policies can produce unequal outcomes if enforcement is stricter in some hallways, classrooms, or student groups than others.
 
-- **Log anonymized operational metrics:** Use [templates/enforcement-log-template.csv](../templates/enforcement-log-template.csv) to record incident date, grade band, location (classroom, hallway, cafeteria, bus), response level, and resolution time without putting sensitive narratives in shared spreadsheets.
+- **Log anonymized operational metrics:** Use the enforcement log ([Download Excel (.xlsx)](../downloads/excel/enforcement-log-template.xlsx) | [Download CSV](../templates/enforcement-log-template.csv)) to record incident date, grade band, location (classroom, hallway, cafeteria, bus), response level, and resolution time without putting sensitive narratives in shared spreadsheets.
 - **Review monthly for two questions:**
   1. *Building consistency:* Are 70% of referrals coming from 10% of classrooms, or are certain passing periods/cafeteria shifts driving spikes? Use this to coach routines and adult coverage, not to blame individuals.
   2. *Equity across student groups:* Compare office collection and Level 3/4 rates across grade level, race/ethnicity, gender, multilingual status, and IEP/504 status (inside your secure district SIS analytics). If disparities appear, audit script fidelity, exception awareness, and alternative pickup flexibility immediately.
@@ -118,7 +118,7 @@ Students notice immediately when adults hold them to a standard that adults igno
 ## Related Kit Resources
 
 - [Staff Quick Reference Card (Printable PDF)](../printables/staff-quick-reference-card.pdf)
-- [Enforcement & Equity Review Log (CSV)](../templates/enforcement-log-template.csv)
+- [Enforcement & Equity Review Log: Download Excel (.xlsx)](../downloads/excel/enforcement-log-template.xlsx) | [CSV](../templates/enforcement-log-template.csv)
 - [Medical & IEP Exception Workflows](medical-iep-exception-workflows.md)
 - [Family Communication & FAQ](family-communication-and-faq.md)
 - [Policy Options & Templates](policy-options-and-templates.md)

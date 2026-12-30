@@ -25,19 +25,75 @@ const JOURNEY_STEPS = [
 ];
 
 const JOURNEY_MAP = {
+  "start-here.md": { steps: [1, 2, 3, 4, 5, 6], pill: "15-Minute Quick Start", tone: "sage" },
   "docs/index.md": { steps: [1, 2, 3, 4, 5, 6], pill: "All 6 Implementation Stages", tone: "primary" },
   "docs/state-law-tracker.md": { steps: [1], pill: "Stage 1: Legal Context", tone: "accent" },
   "docs/policy-options-and-templates.md": { steps: [1, 2], pill: "Stage 2: Policy & Storage", tone: "primary" },
-  "templates/board-policy-template.md": { steps: [2], pill: "Board Governance Template", tone: "primary" },
+  "templates/board-policy-template.md": { steps: [2], pill: "Default First Document", tone: "primary" },
   "docs/medical-iep-exception-workflows.md": { steps: [3], pill: "Stage 3: Medical & IEP Rights", tone: "sage" },
   "templates/medical-iep-exception-form.md": { steps: [3], pill: "Exception Request Form", tone: "sage" },
   "docs/family-communication-and-faq.md": { steps: [4], pill: "Stage 4: 90-Day Family Rollout", tone: "accent" },
   "templates/family-launch-letters.md": { steps: [4], pill: "Family Letters & FAQ Text", tone: "accent" },
+  "docs/sample-family-launch-letter.md": { steps: [4], pill: "Completed Sample (Fictional)", tone: "accent" },
   "docs/staff-enforcement-guide.md": { steps: [5, 6], pill: "Stages 5 & 6: Staff & Equity", tone: "secondary" },
   "CUSTOMIZE.md": { steps: [1, 2, 3, 4], pill: "Customize & Launch", tone: "primary" }
 };
 
+const CORE_EDITABLE_MAP = {
+  "templates/board-policy-template.md": { slug: "board-policy-template", isDefault: true },
+  "templates/family-launch-letters.md": { slug: "family-launch-letters" },
+  "templates/medical-iep-exception-form.md": { slug: "medical-iep-exception-form" },
+  "docs/policy-options-and-templates.md": { slug: "policy-options-and-templates" },
+  "docs/family-communication-and-faq.md": { slug: "family-communication-and-faq" },
+  "docs/medical-iep-exception-workflows.md": { slug: "medical-iep-exception-workflows" },
+  "docs/staff-enforcement-guide.md": { slug: "staff-enforcement-guide" }
+};
+
+const FRIENDLY_PLACEHOLDER_MAP = {
+  "District name": "[Your district name]",
+  "School name": "[Your school name]",
+  "Policy Number": "[Your policy number]",
+  "Regulation Number": "[Your regulation number]",
+  "Adoption date": "[Board adoption date]",
+  "Board adoption date": "[Board adoption date]",
+  "Effective date": "[Effective date]",
+  "State statute / policy citation": "[Your state statute or policy citation]",
+  "Storage method": "[Your campus storage method]",
+  "Multilingual / EL Coordinator": "[Your multilingual or English learner coordinator]",
+  "Main office phone": "[Your main office phone number]",
+  "Main office email": "[Your main office email]",
+  "Emergency notification system": "[Your emergency notification system]",
+  "Family portal / SIS": "[Your family portal web address]",
+  "Verification deadline": "[Your contact verification deadline]",
+  "Health / 504 / IEP contact": "[Your health, 504, or IEP contact]",
+  "Contact phone / email": "[Your contact phone or email]",
+  "Pre-registration date": "[Your exception pre-registration deadline]",
+  "Date, time, and school location": "[Your in-person session date, time, and school location]",
+  "Date, time, and meeting link": "[Your virtual session date, time, and meeting link]",
+  "Date and time": "[Your session date and time]",
+  "Location / virtual link": "[Your session location or virtual link]",
+  "District policy URL": "[Your district policy web address]",
+  "Superintendent name": "[Your superintendent name]",
+  "Principal / Administrator name": "[Your principal or administrator name]",
+  "Grade bands / campuses": "[Your grade bands or campuses]",
+  "Policy model": "[Your selected policy model]",
+  "Policy hours": "[Your policy hours]",
+  "First bell time": "[Your first bell time]",
+  "30-day survey date": "[Your 30-day survey date]",
+  "Local bus rule": "[Your local bus rule]",
+  "Local smartwatch rule": "[Your local smartwatch rule]",
+  "School year": "[Your school year]",
+  "Parent/Guardian name": "[Parent or guardian name]",
+  "Phone / Email": "[Contact phone or email]",
+  "Language": "[Preferred home language]",
+  "District 504 / Special Education / Student Services Director": "[Your district 504, special education, or student services director]",
+  "Locked classroom bin / Main office sleeve": "[Your classroom bin or main office sleeve]",
+  "End of period / Dismissal": "[End of period or dismissal]",
+  "Administrator / Dean": "[Your administrator or dean]"
+};
+
 const WIDE_PAGES = new Set([
+  "start-here.md",
   "docs/policy-options-and-templates.md",
   "docs/medical-iep-exception-workflows.md",
   "docs/staff-enforcement-guide.md",
@@ -47,6 +103,11 @@ const WIDE_PAGES = new Set([
 ]);
 
 const PRINTABLE_MAP = {
+  "start-here.md": {
+    base: "getting-started-checklist",
+    label: "Getting Started Checklist (One-Page)",
+    summary: "Print a one-page kickoff checklist for leadership teams covering the five steps from picking your first editable template to publishing and setting an annual review."
+  },
   "docs/staff-enforcement-guide.md": {
     base: "staff-quick-reference-card",
     label: "Staff Quick Reference Card",
@@ -690,6 +751,156 @@ ${PRINTABLE_BASE_CSS}
   fs.writeFileSync(path.join(dir, "bell-to-bell-vs-grade-banded-comparison.html"), decisionMatrixHtml, "utf8");
   generated.push("printables/bell-to-bell-vs-grade-banded-comparison.html");
 
+  // 5. One-Page Getting Started Checklist
+  const gettingStartedHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started Checklist | ${KIT_NAME}</title>
+  <style>
+    :root { --accent: #2E6F5E; --stripe: #1E293B; }
+${PRINTABLE_BASE_CSS}
+    .check-steps { display: flex; flex-direction: column; gap: 7px; }
+    .check-step {
+      display: grid;
+      grid-template-columns: 0.95in 1fr;
+      gap: 10px;
+      align-items: start;
+      border: 1.3px solid #D6CFC4;
+      border-left: 4.5px solid var(--step-accent, #1E293B);
+      border-radius: 7px;
+      padding: 7.5px 10px;
+      background: #FFFFFF;
+    }
+    .check-step--sage { background: #EFF7F4; border-color: #B8D9CE; --step-accent: #2E6F5E; }
+    .check-step--sand { background: #FAF8F5; border-color: #D6CFC4; --step-accent: #1E293B; }
+    .check-step--terracotta { background: #FDF3F0; border-color: #ECC1B7; --step-accent: #B8432E; }
+    .check-badge {
+      display: inline-block;
+      background: var(--step-accent, #1E293B);
+      color: #FFFFFF;
+      font-size: 7.8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .check-time { font-size: 7.3pt; color: #4B5563; font-weight: 700; margin-top: 3px; text-align: center; }
+    .check-title { font-size: 9.4pt; font-weight: 800; color: #1E293B; margin-bottom: 3px; }
+    .check-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2.5px; font-size: 8.3pt; }
+    .check-items li::before { content: "[ ] "; font-weight: 800; color: var(--step-accent, #1E293B); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="page">
+    <header class="card-header">
+      <div>
+        <span class="badge">15-Minute District Launch Sheet</span>
+        <h1>Getting Started Checklist: Phone-Free Schools Kit</h1>
+        <div class="meta">No GitHub or coding tools required | Editable Word (.docx), Google Docs, PDF &amp; Excel (.xlsx) downloads</div>
+      </div>
+      <div class="tagline-box"><strong>Start Simple:</strong> Pick one editable template today, fill in the <strong>[Your ...]</strong> blanks, check your state's rules, and share with your leadership team.</div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main id="main-content" tabindex="-1">
+      <div class="check-steps">
+        <section class="check-step check-step--sage">
+          <div>
+            <div class="check-badge">Step 1</div>
+            <div class="check-time">5 minutes</div>
+          </div>
+          <div>
+            <h2 class="check-title">Pick Your First Document</h2>
+            <ul class="check-items">
+              <li><strong>Recommended default first document:</strong> Download the <strong>Board Policy Template</strong> (<code>board-policy-template.docx</code>) to give your board and legal counsel a clean starting draft.</li>
+              <li>Or grab all 7 editable Word templates in one click via the <strong>Starter Word Kit (.zip)</strong> on <strong>Start Here in 15 Minutes</strong>.</li>
+              <li>Need to see what a finished file looks like first? Review the fictional <strong>Oak Ridge Public Schools Sample Launch Letters</strong>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="check-step check-step--sand">
+          <div>
+            <div class="check-badge">Step 2</div>
+            <div class="check-time">10 minutes</div>
+          </div>
+          <div>
+            <h2 class="check-title">Download and Edit (Microsoft Word or Google Docs)</h2>
+            <ul class="check-items">
+              <li>Open the <code>.docx</code> file directly in Microsoft Word, <strong>or</strong> upload it to Google Drive, right-click it, and select <strong>Open with Google Docs</strong>.</li>
+              <li>Replace every highlighted blank like <strong>[Your district name]</strong>, <strong>[Effective date]</strong>, <strong>[Your campus storage method]</strong>, and <strong>[Your main office phone number]</strong>.</li>
+              <li>Download the Excel spreadsheets (<strong>90-Day Rollout Checklist</strong> and <strong>Enforcement &amp; Equity Log</strong>) in <code>.xlsx</code> format to track tasks and equity.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="check-step check-step--terracotta">
+          <div>
+            <div class="check-badge">Step 3</div>
+            <div class="check-time">15 minutes</div>
+          </div>
+          <div>
+            <h2 class="check-title">Check Your State's Reference Page</h2>
+            <ul class="check-items">
+              <li>Look up your jurisdiction in the <strong>50-State (+ D.C. &amp; Puerto Rico) Law Tracker</strong> (online or in <code>state-law-tracker.xlsx</code>).</li>
+              <li>Confirm whether your state requires Bell-to-Bell rules, allows Grade-Banded models, or offers storage grant funding.</li>
+              <li>Verify current bill text, effective school year, and state department of education model rules directly at your state DOE website.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="check-step check-step--sand">
+          <div>
+            <div class="check-badge">Step 4</div>
+            <div class="check-time">Pre-Adoption</div>
+          </div>
+          <div>
+            <h2 class="check-title">Review with Stakeholders and Legal Counsel</h2>
+            <ul class="check-items">
+              <li>Share the draft policy with <strong>district legal counsel</strong> to confirm state statutory compliance and collective bargaining alignment.</li>
+              <li>Meet with <strong>school nurses, Section 504 coordinators, IEP leads, and multilingual leads</strong> to verify IDEA, Section 504, ADA Title II, and discreet pass workflows.</li>
+              <li>Host family and student listening sessions (with interpretation) focused on daytime office messaging and official emergency alerts.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="check-step check-step--sage">
+          <div>
+            <div class="check-badge">Step 5</div>
+            <div class="check-time">Launch + Annual</div>
+          </div>
+          <div>
+            <h2 class="check-title">Publish, Train Staff, and Set an Annual Review</h2>
+            <ul class="check-items">
+              <li>Send translated 60-day and 14-day family letters plus the one-page <strong>Family FAQ</strong>; place the <strong>Staff Quick Reference Card</strong> in every classroom and substitute binder.</li>
+              <li>Run a 30-day post-launch check-in pairing family/staff/student feedback with anonymized <strong>Enforcement &amp; Equity Log</strong> reviews.</li>
+              <li>Place an <strong>annual board review date</strong> on your governance calendar to adjust routines based on semester data.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <section class="strip">
+        <strong>District Kickoff Notes:</strong> Target Launch Date: ___________________ | Policy Lead: ________________________ | Nurse/504/IEP Lead: ________________________ | Legal Counsel Review Date: ___________________
+      </section>
+    </main>
+
+    <footer class="card-footer">
+      <span>Phone-Free Schools Implementation Kit | start-here.html</span>
+      <span>CC BY 4.0 | Strictly vendor-neutral &amp; district-neutral | Not legal advice</span>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(dir, "getting-started-checklist.html"), gettingStartedHtml, "utf8");
+  generated.push("printables/getting-started-checklist.html");
+
   return generated;
 }
 
@@ -698,7 +909,7 @@ ${PRINTABLE_BASE_CSS}
  * ========================================================================== */
 
 function listMarkdownFiles() {
-  const rootDocs = ["README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
+  const rootDocs = ["start-here.md", "README.md", "CUSTOMIZE.md", "CONTRIBUTING.md", "CHANGELOG.md", "LICENSE-CONTENT.md"];
   const found = [];
   for (const name of rootDocs) {
     if (!fileExists(name)) {
@@ -736,6 +947,8 @@ function buildNavGroups() {
       tone: "primary",
       items: [
         { label: "Home", href: "index.html" },
+        { label: "Start here in 15 minutes", href: "start-here.html" },
+        { label: "Completed sample letter", href: "docs/sample-family-launch-letter.html" },
         { label: "About this kit", href: "README.html" },
         { label: "Documentation hub", href: "docs/index.html" },
         { label: "Customize this kit", href: "CUSTOMIZE.html" },
@@ -783,6 +996,7 @@ function buildNavGroups() {
 
 function buildPagerOrder() {
   return [
+    { href: "start-here.html", label: "Start here in 15 minutes" },
     { href: "README.html", label: "About this kit" },
     { href: "docs/index.html", label: "Documentation hub" },
     { href: "docs/state-law-tracker.html", label: "50-state law tracker" },
@@ -793,6 +1007,7 @@ function buildPagerOrder() {
     { href: "docs/staff-enforcement-guide.html", label: "Staff enforcement guide" },
     { href: "docs/family-communication-and-faq.html", label: "Family communication and FAQ" },
     { href: "templates/family-launch-letters.html", label: "Family launch letters" },
+    { href: "docs/sample-family-launch-letter.html", label: "Completed sample family launch letter" },
     { href: "docs/using-with-ai-tools.html", label: "Use with AI assistants" },
     { href: "docs/sources.html", label: "Sources and attribution" },
     { href: "CUSTOMIZE.html", label: "Customize this kit" },
@@ -902,6 +1117,65 @@ function renderPager(currentHtmlPath, pagerOrder) {
   return `<nav class="pager" aria-label="Page pagination">\n${prevHtml}\n${nextHtml}\n</nav>`;
 }
 
+function toFriendlyCopyText(rawMd) {
+  let text = rawMd
+    .replace(/\u2014/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/```mermaid[\s\S]*?```/g, "")
+    .replace(/\{\{([A-Z0-9_]+)\}\}/g, (_m, key) => `[Your ${key.toLowerCase().replace(/_/g, " ")}]`)
+    .replace(/`\[([^\[\]\n]+)\]`/g, (_m, inner) => FRIENDLY_PLACEHOLDER_MAP[inner.trim()] || `[${inner.trim()}]`)
+    .replace(/(?<!\!)\[([^\[\]\n]{2,140})\](?!\()/g, (m, inner) => FRIENDLY_PLACEHOLDER_MAP[inner.trim()] || m)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 ($2)")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^>\s?/gm, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text.replace(/<\/script/gi, "<\\/script");
+}
+
+function renderEditableActionBar(mdRelPath, currentHtmlPath, rawMd) {
+  const info = CORE_EDITABLE_MAP[mdRelPath];
+  if (!info) return "";
+  const wordRel = `downloads/word/${info.slug}.docx`;
+  const pdfRel = `downloads/pdf/${info.slug}.pdf`;
+  const zipRel = "downloads/phone-free-schools-kit-starter-word-kit.zip";
+  const wordHref = relHref(currentHtmlPath, wordRel);
+  const pdfHref = relHref(currentHtmlPath, pdfRel);
+  const zipHref = relHref(currentHtmlPath, zipRel);
+  const badge = info.isDefault
+    ? '<span class="action-bar-badge">Recommended first document</span>'
+    : "";
+  const copyText = toFriendlyCopyText(rawMd);
+
+  return `<section class="action-bar" aria-label="Get an editable copy">
+  <div class="action-bar-header">
+    <h2 class="action-bar-title">Get an editable copy</h2>
+    ${badge}
+  </div>
+  <p class="action-bar-sub">No GitHub account needed. Download a ready-to-edit Word file with plain-language <code>[Your ...]</code> blanks, save a clean PDF, or copy the text below.</p>
+  <div class="action-bar-actions">
+    <a class="btn btn-primary" href="${escapeAttr(wordHref)}" download>Download Word (.docx)</a>
+    <a class="btn btn-secondary" href="${escapeAttr(pdfHref)}">Download PDF</a>
+    <button type="button" class="btn btn-secondary" data-copy-template>Copy text</button>
+    <a class="btn btn-sage" href="${escapeAttr(zipHref)}" download>Starter Word Kit (.zip)</a>
+  </div>
+  <details class="gdocs-disclosure">
+    <summary>Open in Google Docs</summary>
+    <ol class="gdocs-steps">
+      <li>Click <strong>Download Word (.docx)</strong> above.</li>
+      <li>Upload the downloaded file to your <strong>Google Drive</strong>.</li>
+      <li>Right-click the file in Google Drive and choose <strong>Open with &gt; Google Docs</strong> to create your own editable copy.</li>
+    </ol>
+  </details>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+  <script type="text/plain" data-copy-source-text>${copyText}</script>
+</section>`;
+}
+
 function renderPrintablePanel(mdRelPath, currentHtmlPath) {
   const info = PRINTABLE_MAP[mdRelPath];
   if (!info) return "";
@@ -954,13 +1228,13 @@ function classifyCallout(blockquoteInnerHtml) {
   const match = blockquoteInnerHtml.match(/^\s*<p>\s*<strong>([^<]+)<\/strong>/i);
   if (!match) return null;
   const lead = match[1].trim();
-  if (/important|warning|caution|not legal advice|danger|alert|hard rule|privacy warning|privacy notice|never upload|verify with/i.test(lead)) {
+  if (/important|warning|caution|not legal advice|danger|alert|hard rule|privacy warning|privacy notice|never upload|verify with|completed sample|fictional/i.test(lead)) {
     return "callout-warning";
   }
-  if (/attribution|copyright|independence|credit|vendor-neutrality/i.test(lead)) {
+  if (/attribution|copyright|independence|credit|vendor-neutrality|reference page|companion reference/i.test(lead)) {
     return "callout-attribution";
   }
-  if (/^(?:note|summary|key|tip|why|reminder|standalone|kit default|privacy rule)\b/i.test(lead)) {
+  if (/^(?:note|summary|key|tip|why|reminder|standalone|kit default|privacy rule|recommended default|quick-start)\b/i.test(lead)) {
     return "callout-note";
   }
   return null;
@@ -1106,6 +1380,9 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
         }
         const safeCode = escaped ? code : escapeHtml(code.replace(/\n$/, "") + "\n");
         const cls = lang ? ` class="language-${escapeAttr(lang)}"` : "";
+        if (mdRelPath === "docs/using-with-ai-tools.md") {
+          return `<div class="prompt-code-block">\n<div class="prompt-code-toolbar"><span class="prompt-code-label">Copy-paste prompt</span><button type="button" class="prompt-copy-btn" data-copy-prompt>Copy prompt</button></div>\n<pre><code${cls}>${safeCode}</code></pre>\n</div>\n`;
+        }
         return `<pre><code${cls}>${safeCode}</code></pre>\n`;
       },
 
@@ -1194,6 +1471,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   const navHtml = renderNavHtml(navGroups, outHtmlPath);
   const breadcrumbsHtml = renderBreadcrumbs(outHtmlPath, navCtx, pageTitlePlain);
   const journeyHtml = renderJourneyBlock(mdRelPath, navCtx);
+  const actionBarHtml = renderEditableActionBar(mdRelPath, outHtmlPath, rawMd);
   const printablePanelHtml = renderPrintablePanel(mdRelPath, outHtmlPath);
   const pageTocHtml = renderPageToc(tocItems);
   const pagerHtml = renderPager(outHtmlPath, pagerOrder);
@@ -1202,6 +1480,7 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
 
   const headerLinks = [
     { href: "index.html", label: "Home" },
+    { href: "start-here.html", label: "Start here", primary: true },
     { href: "docs/policy-options-and-templates.html", label: "Policy" },
     { href: "docs/medical-iep-exception-workflows.html", label: "Exceptions" },
     { href: "docs/staff-enforcement-guide.html", label: "Staff Guide" },
@@ -1212,7 +1491,8 @@ function convertMarkdownPage(mdRelPath, navGroups, pagerOrder) {
   const headerNavHtml = headerLinks
     .map((item) => {
       const current = item.href === outHtmlPath ? ' aria-current="page"' : "";
-      return `        <a class="header-link" href="${escapeAttr(relHref(outHtmlPath, item.href))}"${current}>${escapeHtml(item.label)}</a>`;
+      const cls = item.primary && item.href !== outHtmlPath ? "header-link header-link-primary" : "header-link";
+      return `        <a class="${cls}" href="${escapeAttr(relHref(outHtmlPath, item.href))}"${current}>${escapeHtml(item.label)}</a>`;
     })
     .join("\n");
 
@@ -1268,6 +1548,7 @@ ${navHtml}
           ${journeyHtml}
           <h1 class="page-title">${pageTitleHtml}</h1>
         </div>
+        ${actionBarHtml}
         ${printablePanelHtml}
         ${pageTocHtml}
         <div class="doc-content">

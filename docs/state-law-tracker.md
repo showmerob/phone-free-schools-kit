@@ -1,5 +1,7 @@
 # 50-State (+ D.C. & Puerto Rico) School Phone-Law Tracker
 
+> **Reference page for your state:** This page shows how this kit connects to your state's school phone laws and policies. The editable district templates are the same for every state. Start with [Start here in 15 minutes](../start-here.md) or download the [Starter Word Kit (.zip)](../downloads/phone-free-schools-kit-starter-word-kit.zip), then use this page to add your state's specific requirements.
+
 This tracker indexes school personal electronic device legislation, executive orders, state board policies, state guidance, and local-control status across all **50 U.S. states, Washington, D.C., and Puerto Rico (52 jurisdictions)**, verified as of **December 24, 2026**.
 
 > **Warning: Verify with your State Department of Education and local legal counsel**
@@ -20,7 +22,7 @@ Primary legislative data comes from the National Conference of State Legislature
 | **Executive Order / State Board Policy** | **2** *(2 states)* | **Oregon** (Governor's Executive Order 25-09, bell-to-bell requirement with ODE guidance) and **Hawaii** (Hawaii BOE 2026 statewide cell phone policy effective SY 2026-2027). |
 | **Guidance Only** | **1** *(1 state)* | **Connecticut** (2026 CSDE State Board of Education non-binding position statement and guidance encouraging local district restrictions). |
 | **Local Control** | **3** *(3 states)* | **Mississippi**, **Montana**, and **South Dakota** (no statewide mandate enacted as of December 24, 2026; local school boards adopt policies locally). |
-| **Total Jurisdictions Tracked** | **52** | All 50 U.S. states + Washington, D.C. + Puerto Rico. Machine-readable export: [templates/state-law-tracker.csv](../templates/state-law-tracker.csv). |
+| **Total Jurisdictions Tracked** | **52** | All 50 U.S. states + Washington, D.C. + Puerto Rico. Spreadsheet downloads: [Download Excel (.xlsx)](../downloads/excel/state-law-tracker.xlsx) \| [Download CSV](../templates/state-law-tracker.csv). |
 
 According to NCSL, enacted school cellphone statutes generally combine one or more of three core elements: **(1)** requiring local boards to adopt written policies, **(2)** directing state education agencies to publish model policies or guidance, and **(3)** appropriating funds or grant programs for storage equipment (such as lockable pouches, lockers, or classroom caddies). Common statutory exceptions include IEP/special education accommodations, medical monitoring, campus emergencies, and language translation.
 
@@ -116,7 +118,9 @@ State legislatures regularly amend school phone statutes, add storage grant prog
 
 ## Related Kit Resources
 
-- [State Law Tracker Dataset (CSV)](../templates/state-law-tracker.csv)
+- [Start Here in 15 Minutes](../start-here.md)
+- [Starter Word Kit (.zip)](../downloads/phone-free-schools-kit-starter-word-kit.zip)
+- [State Law Tracker Spreadsheet: Download Excel (.xlsx)](../downloads/excel/state-law-tracker.xlsx) \| [CSV](../templates/state-law-tracker.csv)
 - [Policy Options & Templates](policy-options-and-templates.md)
 - [Medical & IEP Exception Workflows](medical-iep-exception-workflows.md)
 - [Verified Legislative & State Sources](sources.md)
