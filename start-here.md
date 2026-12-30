@@ -7,7 +7,7 @@ This kit compiles existing research and practitioner guidance into repeatable sc
 ## Three Simple Steps (No GitHub Needed)
 
 1. **Pick what you need today:** Most districts begin with the **Board Policy Template** below, or download all seven core Word files at once in the [Starter Word Kit (.zip)](downloads/phone-free-schools-kit-starter-word-kit.zip).
-2. **Download an editable copy:** Click **Download Word (.docx)** to edit in Microsoft Word, or upload the `.docx` file to Google Drive, right-click it, and choose **Open with Google Docs**.
+2. **Get an editable copy:** Click **Make a Google Docs copy** to save your own copy directly to Google Drive, or click **Download Word (.docx)** to edit in Microsoft Word.
 3. **Fill in the blanks and share:** Replace each highlighted blank like `[Your district name]` with your district's details, check your state's rules in the [50-State Law Tracker](docs/state-law-tracker.md), and share the draft with your team and legal counsel.
 
 > **Recommended Default First Document: Board Policy Template**
